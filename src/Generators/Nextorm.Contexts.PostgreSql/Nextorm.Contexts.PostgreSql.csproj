@@ -8,7 +8,7 @@
   <ItemGroup>
     <PackageReference Include="Npgsql" Version="10.0.3" />
     <PackageReference Include="Nextorm.Extensions.PostgreSql" Version="1.0.1" />
-    <PackageReference Include="Nextorm.Postgres" Version="1.0.11" />
+    <PackageReference Include="Nextorm.Postgres" Version="1.1.1" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />

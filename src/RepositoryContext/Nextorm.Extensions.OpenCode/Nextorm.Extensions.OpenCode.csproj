@@ -13,7 +13,7 @@
     <PackageTags>nextorm;opencode;sqlite</PackageTags>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Nextorm.Sqlite" Version="1.0.11" />
+    <PackageReference Include="Nextorm.Sqlite" Version="1.1.1" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />

@@ -12,8 +12,8 @@
     <Description>Nextorm repository context for the WordPress terms schema.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Nextorm.MySql" Version="1.0.11" />
-    <PackageReference Include="Nextorm.MariaDb" Version="1.0.11" />
+    <PackageReference Include="Nextorm.MySql" Version="1.1.1" />
+    <PackageReference Include="Nextorm.MariaDb" Version="1.1.1" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />

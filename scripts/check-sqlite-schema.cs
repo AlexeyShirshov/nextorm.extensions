@@ -1,6 +1,6 @@
 #!/usr/bin/env dotnet
 #:package Microsoft.Data.Sqlite@10.0.14
-#:package Nextorm.Sqlite@1.0.11
+#:package Nextorm.Sqlite@1.1.1
 #:property TargetFramework=net10.0
 #:property PublishAot=false
 

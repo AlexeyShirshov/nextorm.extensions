@@ -10,7 +10,7 @@
     <Description>NextORM mappings and query functions for the PostgreSQL system catalog and pgvector.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Nextorm.Postgres" Version="1.0.11" />
+    <PackageReference Include="Nextorm.Postgres" Version="1.1.1" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="ILLink.Descriptors.xml" LogicalName="ILLink.Descriptors.xml" />
