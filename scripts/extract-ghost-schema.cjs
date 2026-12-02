@@ -3,11 +3,20 @@ const schemaPath = require('node:path').resolve(process.argv[2]);
 const isTypeScript = schemaPath.endsWith('.ts');
 if (isTypeScript) {
     const schemaUrl = require('node:url').pathToFileURL(schemaPath).href;
-    // Node strips TypeScript types but needs an explicit extension on this import.
+    // Ghost's slug module imports application dependencies. The extractor only
+    // needs the pattern to evaluate schema metadata and does not emit it.
+    const slugModule = 'data:text/javascript,' + encodeURIComponent(
+        'export function slugPattern(separator) { return `^[a-z0-9]+(${separator}[a-z0-9]+)*$`; }'
+    );
     require('node:module').registerHooks({
         resolve(specifier, context, nextResolve) {
-            if (context.parentURL === schemaUrl && specifier === './lib/sortable') {
-                return nextResolve('./lib/sortable.ts', context);
+            if (context.parentURL === schemaUrl) {
+                if (specifier === '../../lib/slug') {
+                    return nextResolve(slugModule, context);
+                }
+                if (specifier === './lib/sortable') {
+                    return nextResolve('./lib/sortable.ts', context);
+                }
             }
             return nextResolve(specifier, context);
         }

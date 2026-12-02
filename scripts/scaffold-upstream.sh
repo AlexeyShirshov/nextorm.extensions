@@ -335,13 +335,26 @@ PY
         compose="$(download "https://github.com/$upstream/releases/download/$tag/docker-compose.yml")"
         database_image="$(sed -nE 's#^[[:space:]]*image: (ghcr\.io/immich-app/postgres:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64})$#\1#p' <<< "$compose")"
         test -n "$database_image"
+        server_image="ghcr.io/immich-app/immich-server:$tag"
+        # Retry registry transfers before starting any containers.
+        if ! docker image inspect "$server_image" >/dev/null 2>&1; then
+            for attempt in 1 2 3; do
+                if docker pull "$server_image"; then
+                    break
+                fi
+                if (( attempt == 3 )); then
+                    exit 1
+                fi
+                sleep "$((2 * attempt))"
+            done
+        fi
         start_postgres immich "$database_image" --publish 127.0.0.1::2283
         redis_container="$(docker run --detach --network "container:$container" valkey/valkey:9)"
-        server_container="$(docker run --detach --network "container:$container" \
+        server_container="$(docker run --detach --pull=never --network "container:$container" \
             -e DB_HOSTNAME=127.0.0.1 -e DB_DATABASE_NAME=immich \
             -e DB_USERNAME=postgres -e DB_PASSWORD=nextorm-ci \
             -e REDIS_HOSTNAME=127.0.0.1 \
-            "ghcr.io/immich-app/immich-server:$tag")"
+            "$server_image")"
         wait_for_http "http://$(docker port "$container" 2283/tcp)/api/server/ping" "$server_container"
         IMMICH_POSTGRES_CONNECTION="Host=127.0.0.1;Port=${address##*:};Database=immich;Username=postgres;Password=nextorm-ci" \
             dotnet run --file scripts/generate-immich-context.cs
