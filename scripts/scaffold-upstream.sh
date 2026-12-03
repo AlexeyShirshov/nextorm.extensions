@@ -189,7 +189,9 @@ if [[ -n "$(git status --porcelain -- "$project_dir")" ]]; then
     exit 1
 fi
 
+image_available=true
 resolve_release() {
+    local status
     case "$package" in
         WordPress)
             tag="$(download 'https://api.wordpress.org/core/version-check/1.7/' |
@@ -199,6 +201,13 @@ resolve_release() {
             tag="$(download 'https://www.redmine.org/releases/' |
                 grep -Eo 'redmine-[0-9]+\.[0-9]+\.[0-9]+\.tar\.gz' |
                 sed -E 's@redmine-(.*)\.tar\.gz@\1@' | LC_ALL=C sort -V | tail -n 1)"
+            status="$(download --no-fail -o /dev/null -w '%{http_code}' \
+                "https://hub.docker.com/v2/namespaces/library/repositories/redmine/tags/$tag")"
+            case "$status" in
+                200) ;;
+                404) image_available=false ;;
+                *) echo "Docker Hub returned HTTP $status for redmine:$tag." >&2; return 1 ;;
+            esac
             ;;
         OpenCode)
             # This package maps V2. GitHub's general latest release can point at V1.
@@ -213,8 +222,9 @@ resolve_release() {
 
 if [[ "$resolve_only" == true ]]; then
     resolve_release
-    jq --arg upstream "$upstream" --arg tag "$tag" \
-        '{upstream: $upstream, tag: $tag, release: .}' <<< "${release:-null}" > "$output_file"
+    jq --arg upstream "$upstream" --arg tag "$tag" --argjson image_available "$image_available" \
+        '{upstream: $upstream, tag: $tag, release: ., image_available: $image_available}' \
+        <<< "${release:-null}" > "$output_file"
     exit
 fi
 if [[ -n "${SCHEMA_UPSTREAM_RELEASE:-}" ]]; then
@@ -224,8 +234,13 @@ if [[ -n "${SCHEMA_UPSTREAM_RELEASE:-}" ]]; then
     fi
     tag="$(jq -er --arg upstream "$upstream" 'select(.upstream == $upstream).tag' "$SCHEMA_UPSTREAM_RELEASE")"
     release="$(jq -c '.release' "$SCHEMA_UPSTREAM_RELEASE")"
+    image_available="$(jq -r 'if .image_available == false then false else true end' "$SCHEMA_UPSTREAM_RELEASE")"
 else
     resolve_release
+fi
+if [[ "$image_available" == false ]]; then
+    echo "Docker Hub has not published redmine:$tag yet." >&2
+    exit 1
 fi
 version="${tag#n8n@}"
 version="${version#v}"

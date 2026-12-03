@@ -44,6 +44,11 @@ prepare() {
     baseline=(-p:PackageValidationBaselineVersion="$published")
 
     if [[ "$published" == "$current" ]]; then
+        if [[ "$package" == Redmine && -s "${SCHEMA_UPSTREAM_RELEASE:-}" ]] &&
+            jq -e '.upstream == "redmine/redmine" and .image_available == false' "$SCHEMA_UPSTREAM_RELEASE" >/dev/null; then
+            echo "$package_id: deferring schema refresh until Docker Hub publishes redmine:$(jq -r '.tag' "$SCHEMA_UPSTREAM_RELEASE")."
+            return
+        fi
         bash scripts/scaffold-upstream.sh "$package" "$output/upstream.txt"
         git add -A -- "$package_dir/Models" "$package_dir/"*RepositoryContext.cs
         if git diff --cached --quiet -I '^// (Source database version:|Generated for )' -- "$package_dir"; then
