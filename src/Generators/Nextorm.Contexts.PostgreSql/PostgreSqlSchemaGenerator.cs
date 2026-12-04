@@ -128,6 +128,7 @@ public static class PostgreSqlSchemaGenerator
                 "int8" => "long",
                 "float4" => "float",
                 "float8" => "double",
+                "numeric" => "decimal",
                 "text" or "varchar" or "bpchar" => "string",
                 "bytea" => "byte[]",
                 "uuid" => "global::System.Guid",
@@ -152,8 +153,12 @@ public static class PostgreSqlSchemaGenerator
                 : FormattableString.Invariant($"Column{++columnNumber}");
             if (converterType?.Invoke(column, declaration) is { } converter)
                 source.Append(CultureInfo.InvariantCulture, $"    [global::NextORM.Core.ValueConverter(typeof({converter}))]\n");
+            // Keep passing "numeric" to existing overrides, but preserve modifiers in the generated model.
+            var columnDeclaration = builtIn == "numeric" && field.Atttypmod >= 4
+                ? FormatNumericDeclaration(field.Atttypmod)
+                : declaration;
             source.Append(CultureInfo.InvariantCulture,
-                $"    [global::System.ComponentModel.DataAnnotations.Schema.Column({Literal(column)}, TypeName = {Literal(declaration)})]\n    public {type}{suffix} {property} {{ get; set; }}{initializer}\n");
+                $"    [global::System.ComponentModel.DataAnnotations.Schema.Column({Literal(column)}, TypeName = {Literal(columnDeclaration)})]\n    public {type}{suffix} {property} {{ get; set; }}{initializer}\n");
         }
 
         if (previous.HasValue)
@@ -190,6 +195,15 @@ public static class PostgreSqlSchemaGenerator
         "bpchar" when modifier >= 4 => FormattableString.Invariant($"character({modifier - 4})"),
         _ => name
     };
+
+    private static string FormatNumericDeclaration(int modifier)
+    {
+        var packed = modifier - 4;
+        var precision = packed >> 16;
+        // The low 11 bits contain the scale as a signed integer.
+        var scale = ((packed & 0x7ff) ^ 0x400) - 0x400;
+        return FormattableString.Invariant($"numeric({precision},{scale})");
+    }
 
     private static string Literal(string text)
     {

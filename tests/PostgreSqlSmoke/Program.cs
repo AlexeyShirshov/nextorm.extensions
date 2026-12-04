@@ -14,7 +14,10 @@ using var command = connection.CreateCommand();
 command.CommandText = """
     CREATE SCHEMA mappings_fixture;
     CREATE TABLE mappings_fixture.keyed (first integer, second integer, PRIMARY KEY (second, first));
-    CREATE TABLE mappings_fixture.keyless ("odd""column" text NOT NULL, qty bigint, points integer[] NOT NULL, durations integer[]);
+    CREATE TABLE mappings_fixture.keyless (
+        "odd""column" text NOT NULL, qty bigint, points integer[] NOT NULL, durations integer[],
+        amount numeric(12,2) NOT NULL, balance numeric
+    );
     CREATE VIEW mappings_fixture.readable AS SELECT "odd""column", qty FROM mappings_fixture.keyless;
     """;
 command.ExecuteNonQuery();
@@ -34,9 +37,13 @@ Require(keyless.Contains("Column(\"points\", TypeName = \"integer[]\")]\n    pub
     "Non-null PostgreSQL integer array mapping");
 Require(keyless.Contains("Column(\"durations\", TypeName = \"integer[]\")]\n    public int[]? Column4 { get; set; }", StringComparison.Ordinal),
     "Nullable PostgreSQL integer array mapping");
+Require(keyless.Contains("Column(\"amount\", TypeName = \"numeric(12,2)\")]\n    public decimal Column5 { get; set; }", StringComparison.Ordinal),
+    "Non-null PostgreSQL numeric mapping with precision and scale");
+Require(keyless.Contains("Column(\"balance\", TypeName = \"numeric\")]\n    public decimal? Column6 { get; set; }", StringComparison.Ordinal),
+    "Nullable unconstrained PostgreSQL numeric mapping");
 Console.WriteLine("Case 1: table, view, both column mappings, and key assertions completed.");
 
-command.CommandText = "CREATE TABLE mappings_fixture.z_unknown (amount numeric);";
+command.CommandText = "CREATE TABLE mappings_fixture.z_unknown (duration interval);";
 command.ExecuteNonQuery();
 var previous = File.ReadAllBytes(args[0]);
 try
@@ -45,7 +52,7 @@ try
     throw new InvalidOperationException("Unsupported type was not refused.");
 }
 catch (InvalidDataException exception) when (
-    exception.Message.Contains("""PostgreSQL object "mappings_fixture"."z_unknown", column "amount": unsupported schema type "numeric".""",
+    exception.Message.Contains("""PostgreSQL object "mappings_fixture"."z_unknown", column "duration": unsupported schema type "interval".""",
         StringComparison.Ordinal))
 {
     Require(previous.AsSpan().SequenceEqual(File.ReadAllBytes(args[0])), "Previous source must remain byte-identical");
