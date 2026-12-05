@@ -30,13 +30,13 @@ public class ToolModelInvokes
     public int PromptTokens { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("answer_tokens", TypeName = "integer")]
     public int AnswerTokens { get; set; }
-    [global::System.ComponentModel.DataAnnotations.Schema.Column("answer_unit_price", TypeName = "numeric")]
+    [global::System.ComponentModel.DataAnnotations.Schema.Column("answer_unit_price", TypeName = "numeric(10,4)")]
     public decimal AnswerUnitPrice { get; set; }
-    [global::System.ComponentModel.DataAnnotations.Schema.Column("answer_price_unit", TypeName = "numeric")]
+    [global::System.ComponentModel.DataAnnotations.Schema.Column("answer_price_unit", TypeName = "numeric(10,7)")]
     public decimal AnswerPriceUnit { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("provider_response_latency", TypeName = "double precision")]
     public double ProviderResponseLatency { get; set; }
-    [global::System.ComponentModel.DataAnnotations.Schema.Column("total_price", TypeName = "numeric")]
+    [global::System.ComponentModel.DataAnnotations.Schema.Column("total_price", TypeName = "numeric(10,7)")]
     public decimal? TotalPrice { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("currency", TypeName = "character varying(255)")]
     public string Currency { get; set; } = null!;

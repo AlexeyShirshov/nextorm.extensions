@@ -52,9 +52,9 @@ public class MessageAgentThoughts
     public global::System.Guid CreatedBy { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_at", TypeName = "timestamp without time zone")]
     public global::System.DateTime CreatedAt { get; set; }
-    [global::System.ComponentModel.DataAnnotations.Schema.Column("message_price_unit", TypeName = "numeric")]
+    [global::System.ComponentModel.DataAnnotations.Schema.Column("message_price_unit", TypeName = "numeric(10,7)")]
     public decimal MessagePriceUnit { get; set; }
-    [global::System.ComponentModel.DataAnnotations.Schema.Column("answer_price_unit", TypeName = "numeric")]
+    [global::System.ComponentModel.DataAnnotations.Schema.Column("answer_price_unit", TypeName = "numeric(10,7)")]
     public decimal AnswerPriceUnit { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("message_files", TypeName = "text")]
     public string? MessageFiles { get; set; }
