@@ -18,4 +18,8 @@
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- scripts/ holds standalone file-based apps, not part of the library. -->
+    <Compile Remove="scripts/**" />
+  </ItemGroup>
 </Project>
