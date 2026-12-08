@@ -1,6 +1,6 @@
 # Nextorm.Extensions.Grafana
 
-Nextorm repository context for the Grafana OSS 13.3.2 SQLite schema.
+Nextorm repository context for the Grafana OSS 13.4.0 SQLite schema.
 
 ## Installation
 

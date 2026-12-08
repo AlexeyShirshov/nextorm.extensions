@@ -1,6 +1,6 @@
 # Nextorm.Extensions.Ghost
 
-Nextorm repository context for the Ghost 6.81.0 MySQL application schema.
+Nextorm repository context for the Ghost 6.82.0 MySQL application schema.
 
 ## Installation
 
