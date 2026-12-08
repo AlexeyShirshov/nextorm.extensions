@@ -4,6 +4,13 @@
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>Nextorm.Contexts.LiveCatalog</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <IsPackable>true</IsPackable>
+    <Description>Live database catalog reader used by the Nextorm scaffold tool to introspect schemas.</Description>
+    <RepositoryUrl>https://github.com/AlexeyShirshov/nextorm.extensions</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>nextorm;catalog;schema;scaffold</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="MySqlConnector" Version="2.6.2" />

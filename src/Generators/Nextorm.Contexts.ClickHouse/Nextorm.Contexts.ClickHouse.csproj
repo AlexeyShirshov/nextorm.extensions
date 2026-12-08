@@ -4,6 +4,13 @@
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>Nextorm.Contexts.ClickHouse</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <IsPackable>true</IsPackable>
+    <Description>Schema generator for ClickHouse databases.</Description>
+    <RepositoryUrl>https://github.com/AlexeyShirshov/nextorm.extensions</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>nextorm;clickhouse;schema;scaffold</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
