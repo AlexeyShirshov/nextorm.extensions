@@ -18,6 +18,8 @@
     <PackageReference Include="Nextorm.MariaDb" Version="1.1.1" />
     <ProjectReference Include="../Nextorm.Contexts.MySql/Nextorm.Contexts.MySql.csproj" />
     <ProjectReference Include="../Nextorm.Contexts.MariaDb/Nextorm.Contexts.MariaDb.csproj" />
+    <ProjectReference Include="../../RepositoryContext/Nextorm.Extensions.MySql/Nextorm.Extensions.MySql.csproj" />
+    <ProjectReference Include="../../RepositoryContext/Nextorm.Extensions.MariaDb/Nextorm.Extensions.MariaDb.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />

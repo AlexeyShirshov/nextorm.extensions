@@ -4,8 +4,8 @@ using Nextorm.Contexts.MySql;
 using NextORM.Core;
 using NextORM.MySql;
 using NextORM.MariaDb;
-using MySqlDatabaseMappings;
-using MariaDbDatabaseMappings;
+using Nextorm.Extensions.MySql;
+using Nextorm.Extensions.MariaDb;
 
 namespace Nextorm.Contexts.LiveCatalog;
 

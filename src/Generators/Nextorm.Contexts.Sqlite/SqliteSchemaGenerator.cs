@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Text;
 using Microsoft.Data.Sqlite;
-using DatabaseMappings;
 using NextORM.Core;
 using NextORM.Sqlite;
+using Nextorm.Extensions.Sqlite;
 
 namespace Nextorm.Contexts.Sqlite;
 

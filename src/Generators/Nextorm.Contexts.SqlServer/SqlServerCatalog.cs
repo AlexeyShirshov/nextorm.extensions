@@ -2,7 +2,7 @@ using System.Data;
 using Microsoft.Data.SqlClient;
 using NextORM.Core;
 using NextORM.SqlServer;
-using SqlServerDatabaseMappings;
+using Nextorm.Extensions.SqlServer;
 
 namespace Nextorm.Contexts.SqlServer;
 

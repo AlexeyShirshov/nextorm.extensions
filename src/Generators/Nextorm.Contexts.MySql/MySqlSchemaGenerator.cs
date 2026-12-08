@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 using MySqlConnector;
-using MySqlDatabaseMappings;
+using Nextorm.Extensions.MySql;
 using NextORM.Core;
 using NextORM.MariaDb;
 using NextORM.MySql;

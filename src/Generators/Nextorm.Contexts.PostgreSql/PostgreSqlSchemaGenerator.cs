@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Text;
+using Nextorm.Extensions.PostgreSql.Catalog;
 using Nextorm.Extensions.PostgreSql.PgCatalog;
 using Npgsql;
 using NextORM.Core;
 using NextORM.Postgres;
-using PostgreSqlDatabaseMappings;
 
 namespace Nextorm.Contexts.PostgreSql;
 
