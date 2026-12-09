@@ -3,7 +3,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Nullable>enable</Nullable>
-    <PackageVersion>1.1.1</PackageVersion>
+    <PackageVersion>1.1.2</PackageVersion>
     <PackageId>Nextorm.Extensions.Gitea</PackageId>
     <IsPackable>true</IsPackable>
     <RepositoryUrl>https://github.com/AlexeyShirshov/nextorm.extensions</RepositoryUrl>
@@ -12,7 +12,7 @@
     <Description>Nextorm repository context for the Gitea 28.4.0 SQLite schema.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Nextorm.Sqlite" Version="1.1.1" />
+    <PackageReference Include="Nextorm.Sqlite" Version="1.1.4" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />

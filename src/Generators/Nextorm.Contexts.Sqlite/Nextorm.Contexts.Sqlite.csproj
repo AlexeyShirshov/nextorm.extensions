@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>Nextorm.Contexts.Sqlite</PackageId>
-    <PackageVersion>1.0.0</PackageVersion>
+    <PackageVersion>1.0.1</PackageVersion>
     <IsPackable>true</IsPackable>
     <Description>Schema generator for SQLite databases.</Description>
     <RepositoryUrl>https://github.com/AlexeyShirshov/nextorm.extensions</RepositoryUrl>
@@ -14,7 +14,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.14" />
-    <PackageReference Include="Nextorm.Sqlite" Version="1.1.1" />
+    <PackageReference Include="Nextorm.Sqlite" Version="1.1.4" />
     <ProjectReference Include="../../RepositoryContext/Nextorm.Extensions.Sqlite/Nextorm.Extensions.Sqlite.csproj" />
   </ItemGroup>
   <ItemGroup>

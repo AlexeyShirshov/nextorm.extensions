@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>Nextorm.Contexts.LiveCatalog</PackageId>
-    <PackageVersion>1.0.0</PackageVersion>
+    <PackageVersion>1.0.1</PackageVersion>
     <IsPackable>true</IsPackable>
     <Description>Live database catalog reader used by the Nextorm scaffold tool to introspect schemas.</Description>
     <RepositoryUrl>https://github.com/AlexeyShirshov/nextorm.extensions</RepositoryUrl>
@@ -14,8 +14,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="MySqlConnector" Version="2.6.2" />
-    <PackageReference Include="Nextorm.MySql" Version="1.1.1" />
-    <PackageReference Include="Nextorm.MariaDb" Version="1.1.1" />
+    <PackageReference Include="Nextorm.MySql" Version="1.1.4" />
+    <PackageReference Include="Nextorm.MariaDb" Version="1.1.4" />
     <ProjectReference Include="../Nextorm.Contexts.MySql/Nextorm.Contexts.MySql.csproj" />
     <ProjectReference Include="../Nextorm.Contexts.MariaDb/Nextorm.Contexts.MariaDb.csproj" />
     <ProjectReference Include="../../RepositoryContext/Nextorm.Extensions.MySql/Nextorm.Extensions.MySql.csproj" />
