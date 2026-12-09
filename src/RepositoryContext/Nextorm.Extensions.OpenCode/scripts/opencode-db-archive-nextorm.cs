@@ -1,6 +1,6 @@
 #:package Nextorm.Extensions.OpenCode@2.3.0
+#:package Nextorm.Extensions.Sqlite@1.0.1
 #:package System.CommandLine@3.0.0
-#:project ../../../RepositoryContext/Nextorm.Extensions.Sqlite/Nextorm.Extensions.Sqlite.csproj
 #:property TargetFramework=net11.0
 #:property PublishAot=false
 #:property NuGetAudit=false
