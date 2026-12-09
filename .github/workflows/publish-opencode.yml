@@ -44,12 +44,6 @@ jobs:
           for project in src/RepositoryContext/*/*.csproj; do
             dotnet pack "$project" -c Release -o ./nupkgs
           done
-      - name: Pack context generators
-        run: |
-          set -euo pipefail
-          for project in src/Generators/Nextorm.Contexts.*/*.csproj; do
-            dotnet pack "$project" -c Release -o ./nupkgs
-          done
       - name: Pack scaffold packages
         if: ${{ !inputs.repository_contexts_only }}
         run: |

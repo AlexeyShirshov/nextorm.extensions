@@ -6,6 +6,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Generators/Nextorm.Contexts.SqlServer/Nextorm.Contexts.SqlServer.csproj" />
+    <ProjectReference Include="../../src/Generators/Nextorm.Generators.SqlServer/Nextorm.Generators.SqlServer.csproj" />
   </ItemGroup>
 </Project>

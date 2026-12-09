@@ -2,7 +2,7 @@
 #:include ../src/Generators/RepositoryContextSource.cs
 
 using System.Text;
-using Nextorm.Contexts;
+using Nextorm.Generators;
 
 var root = args.Length == 1 ? Path.GetFullPath(args[0]) : Directory.GetCurrentDirectory();
 
@@ -48,5 +48,5 @@ void Generate(string provider, string schema, string catalog)
         }
         source.Append("}\n");
     }
-    File.WriteAllText(Path.Combine(root, "src", "Generators", $"Nextorm.Contexts.{provider}", "Generated", "RepositoryContext.cs"), source.ToString());
+    File.WriteAllText(Path.Combine(root, "src", "Generators", $"Nextorm.Generators.{provider}", "Generated", "RepositoryContext.cs"), source.ToString());
 }

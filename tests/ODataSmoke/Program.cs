@@ -1,6 +1,6 @@
 using System.Text;
 using System.Xml;
-using Nextorm.Contexts.OData;
+using Nextorm.Generators.OData;
 
 var metadata = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Metadata.xml"));
 var expected = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Models.g.cs"));

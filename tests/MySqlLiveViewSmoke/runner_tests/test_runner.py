@@ -27,18 +27,18 @@ class MySqlLiveRunnerTests(unittest.TestCase):
         smoke = self.root / "tests" / "MySqlLiveViewSmoke"
         smoke.mkdir(parents=True)
         (smoke / "MySqlLiveViewSmoke.csproj").write_text(
-            '<Project><ProjectReference Include="../../src/Generators/Nextorm.Contexts.LiveCatalog/Nextorm.Contexts.LiveCatalog.csproj" /></Project>\n',
+            '<Project><ProjectReference Include="../../src/Generators/Nextorm.Generators.LiveCatalog/Nextorm.Generators.LiveCatalog.csproj" /></Project>\n',
             encoding="utf-8",
         )
         (smoke / "Program.cs").write_text("// stable smoke source\n", encoding="utf-8")
-        live = self.root / "src" / "Generators" / "Nextorm.Contexts.LiveCatalog"
+        live = self.root / "src" / "Generators" / "Nextorm.Generators.LiveCatalog"
         live.mkdir(parents=True)
-        (live / "Nextorm.Contexts.LiveCatalog.csproj").write_text(
-            '<Project><ProjectReference Include="../Nextorm.Contexts.MySql/Nextorm.Contexts.MySql.csproj" /><ProjectReference Include="../Nextorm.Contexts.MariaDb/Nextorm.Contexts.MariaDb.csproj" /></Project>\n',
+        (live / "Nextorm.Generators.LiveCatalog.csproj").write_text(
+            '<Project><ProjectReference Include="../Nextorm.Generators.MySql/Nextorm.Generators.MySql.csproj" /><ProjectReference Include="../Nextorm.Generators.MariaDb/Nextorm.Generators.MariaDb.csproj" /></Project>\n',
             encoding="utf-8",
         )
         (live / "LiveCatalogGenerator.cs").write_text("// candidate generator source\n", encoding="utf-8")
-        for name in ("Nextorm.Contexts.MySql", "Nextorm.Contexts.MariaDb"):
+        for name in ("Nextorm.Generators.MySql", "Nextorm.Generators.MariaDb"):
             dependency = self.root / "src" / "Generators" / name
             dependency.mkdir()
             (dependency / f"{name}.csproj").write_text("<Project />\n", encoding="utf-8")
@@ -59,7 +59,7 @@ class MySqlLiveRunnerTests(unittest.TestCase):
             "if args and args[0] == 'build':\n"
             "    out = pathlib.Path.cwd() / 'tests/MySqlLiveViewSmoke/bin/Release/net10.0'\n"
             "    out.mkdir(parents=True, exist_ok=True)\n"
-            "    for name in ['MySqlLiveViewSmoke.dll', 'Nextorm.Contexts.LiveCatalog.dll', 'MySqlConnector.dll']:\n"
+            "    for name in ['MySqlLiveViewSmoke.dll', 'Nextorm.Generators.LiveCatalog.dll', 'MySqlConnector.dll']:\n"
             "        (out / name).write_bytes(('assembly:' + name).encode())\n"
             "    (out / 'MySqlLiveViewSmoke.deps.json').write_text('{}')\n"
             "    (out / 'MySqlLiveViewSmoke.runtimeconfig.json').write_text('{\\\"runtimeOptions\\\":{\\\"framework\\\":{\\\"name\\\":\\\"Microsoft.NETCore.App\\\",\\\"version\\\":\\\"10.0.0\\\"}}}')\n"
@@ -177,9 +177,9 @@ class MySqlLiveRunnerTests(unittest.TestCase):
         self.assertEqual(report["source_identity_before"]["manifest_sha256"], report["source_identity_after"]["manifest_sha256"])
         self.assertTrue(any(item["path"] == "tests/MySqlLiveViewSmoke/Program.cs" for item in json.loads((evidence / "sources-before.json").read_text())["files"]))
         source_paths = {item["path"] for item in json.loads((evidence / "sources-before.json").read_text())["files"]}
-        self.assertIn("src/Generators/Nextorm.Contexts.MySql/Dependency.cs", source_paths)
-        self.assertIn("src/Generators/Nextorm.Contexts.MariaDb/Dependency.cs", source_paths)
-        self.assertIn("Nextorm.Contexts.LiveCatalog.dll", [item["path"] for item in report["assemblies"]["files"]])
+        self.assertIn("src/Generators/Nextorm.Generators.MySql/Dependency.cs", source_paths)
+        self.assertIn("src/Generators/Nextorm.Generators.MariaDb/Dependency.cs", source_paths)
+        self.assertIn("Nextorm.Generators.LiveCatalog.dll", [item["path"] for item in report["assemblies"]["files"]])
         self.assertEqual(report["assemblies"]["files"], report["payload"]["staged_assemblies"])
         self.assertEqual(report["payload"]["staged_assemblies"], report["payload"]["archived_assemblies"])
         self.assertTrue(report["payload"]["assembly_bytes_verified"])

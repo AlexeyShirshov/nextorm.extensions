@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using MySqlConnector;
-using Nextorm.Contexts.LiveCatalog;
+using Nextorm.Generators.LiveCatalog;
 using NextORM.Core;
 using NextORM.MySql;
 

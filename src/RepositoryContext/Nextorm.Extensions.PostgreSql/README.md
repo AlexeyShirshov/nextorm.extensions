@@ -3,7 +3,7 @@
 Use this library in a .NET application with NextORM to inspect PostgreSQL
 schemas through `pg_catalog` and use pgvector cosine distance in queries.
 To generate mappings for your application tables and views, see
-[Nextorm.Contexts.PostgreSql](https://github.com/AlexeyShirshov/nextorm.extensions/tree/main/src/Generators/Nextorm.Contexts.PostgreSql).
+[Nextorm.Generators.PostgreSql](https://github.com/AlexeyShirshov/nextorm.extensions/tree/main/src/Generators/Nextorm.Generators.PostgreSql).
 
 ## Install the NuGet package
 

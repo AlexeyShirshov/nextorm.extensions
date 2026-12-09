@@ -1,10 +1,10 @@
 #!/usr/bin/env dotnet
-#:project ../src/Generators/Nextorm.Contexts.PostgreSql/Nextorm.Contexts.PostgreSql.csproj
+#:project ../src/Generators/Nextorm.Generators.PostgreSql/Nextorm.Generators.PostgreSql.csproj
 #:property TargetFramework=net10.0
 #:property PublishAot=false
 
 using System.ComponentModel.DataAnnotations.Schema;
-using Nextorm.Contexts.PostgreSql;
+using Nextorm.Generators.PostgreSql;
 using NextORM.Core;
 using NextORM.Postgres;
 using Npgsql;

@@ -20,7 +20,7 @@
   <ItemGroup>
     <PackageReference Include="System.CommandLine" Version="3.0.0" />
     <ProjectReference Include="../../Generators/Nextorm.Scaffolding/Nextorm.Scaffolding.csproj" />
-    <ProjectReference Include="../../Generators/Nextorm.Contexts.OData/Nextorm.Contexts.OData.csproj" />
+    <ProjectReference Include="../../Generators/Nextorm.Generators.OData/Nextorm.Generators.OData.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />

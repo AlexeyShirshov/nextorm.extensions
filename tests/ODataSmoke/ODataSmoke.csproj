@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Generators/Nextorm.Contexts.OData/Nextorm.Contexts.OData.csproj" />
+    <ProjectReference Include="../../src/Generators/Nextorm.Generators.OData/Nextorm.Generators.OData.csproj" />
     <None Update="Metadata.xml" CopyToOutputDirectory="PreserveNewest" />
     <Compile Update="Models.g.cs" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

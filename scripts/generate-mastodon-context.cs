@@ -1,9 +1,9 @@
 #!/usr/bin/env dotnet
-#:project ../src/Generators/Nextorm.Contexts.PostgreSql/Nextorm.Contexts.PostgreSql.csproj
+#:project ../src/Generators/Nextorm.Generators.PostgreSql/Nextorm.Generators.PostgreSql.csproj
 #:property TargetFramework=net10.0
 #:property PublishAot=false
 
-using Nextorm.Contexts.PostgreSql;
+using Nextorm.Generators.PostgreSql;
 
 var connectionString = Environment.GetEnvironmentVariable("MASTODON_POSTGRES_CONNECTION");
 if (string.IsNullOrWhiteSpace(connectionString))

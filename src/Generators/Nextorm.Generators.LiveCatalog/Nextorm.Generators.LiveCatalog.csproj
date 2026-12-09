@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MySqlConnector" Version="2.6.2" />
+    <PackageReference Include="Nextorm.MySql" Version="1.1.4" />
+    <PackageReference Include="Nextorm.MariaDb" Version="1.1.4" />
+    <ProjectReference Include="../Nextorm.Generators.MySql/Nextorm.Generators.MySql.csproj" />
+    <ProjectReference Include="../Nextorm.Generators.MariaDb/Nextorm.Generators.MariaDb.csproj" />
+    <ProjectReference Include="../../RepositoryContext/Nextorm.Extensions.MySql/Nextorm.Extensions.MySql.csproj" />
+    <ProjectReference Include="../../RepositoryContext/Nextorm.Extensions.MariaDb/Nextorm.Extensions.MariaDb.csproj" />
+  </ItemGroup>
+</Project>

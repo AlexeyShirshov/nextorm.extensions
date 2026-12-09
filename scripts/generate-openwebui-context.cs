@@ -1,9 +1,9 @@
 #!/usr/bin/env dotnet
-#:project ../src/Generators/Nextorm.Contexts.Sqlite/Nextorm.Contexts.Sqlite.csproj
+#:project ../src/Generators/Nextorm.Generators.Sqlite/Nextorm.Generators.Sqlite.csproj
 #:property TargetFramework=net10.0
 #:property PublishAot=false
 
-using Nextorm.Contexts.Sqlite;
+using Nextorm.Generators.Sqlite;
 
 if (args.Length != 1 || !File.Exists(args[0]))
 {

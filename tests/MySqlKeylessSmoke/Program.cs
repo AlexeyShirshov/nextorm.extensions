@@ -1,4 +1,4 @@
-using Nextorm.Contexts.MySql;
+using Nextorm.Generators.MySql;
 
 if (args.Length != 1)
     throw new ArgumentException("Supply a generated C# output path.");

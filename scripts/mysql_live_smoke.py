@@ -347,9 +347,9 @@ class LiveSmokeRunner:
     def source_identity(self) -> dict:
         # The smoke project references LiveCatalog, which references MySql and MariaDb.
         include_roots = [
-            self.root / "src" / "Generators" / "Nextorm.Contexts.LiveCatalog",
-            self.root / "src" / "Generators" / "Nextorm.Contexts.MySql",
-            self.root / "src" / "Generators" / "Nextorm.Contexts.MariaDb",
+            self.root / "src" / "Generators" / "Nextorm.Generators.LiveCatalog",
+            self.root / "src" / "Generators" / "Nextorm.Generators.MySql",
+            self.root / "src" / "Generators" / "Nextorm.Generators.MariaDb",
             self.root / "tests" / "MySqlLiveViewSmoke",
         ]
         files: set[Path] = set()
@@ -395,9 +395,9 @@ class LiveSmokeRunner:
                 "--short",
                 "--untracked-files=all",
                 "--",
-                "src/Generators/Nextorm.Contexts.LiveCatalog",
-                "src/Generators/Nextorm.Contexts.MySql",
-                "src/Generators/Nextorm.Contexts.MariaDb",
+                "src/Generators/Nextorm.Generators.LiveCatalog",
+                "src/Generators/Nextorm.Generators.MySql",
+                "src/Generators/Nextorm.Generators.MariaDb",
                 "tests/MySqlLiveViewSmoke",
                 "scripts/mysql_live_smoke.py",
             ],
@@ -467,7 +467,7 @@ class LiveSmokeRunner:
         output = self.root / OUTPUT
         required = [
             output / "MySqlLiveViewSmoke.dll",
-            output / "Nextorm.Contexts.LiveCatalog.dll",
+            output / "Nextorm.Generators.LiveCatalog.dll",
             output / "MySqlConnector.dll",
             output / "MySqlLiveViewSmoke.deps.json",
             output / "MySqlLiveViewSmoke.runtimeconfig.json",

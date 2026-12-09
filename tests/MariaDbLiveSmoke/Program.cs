@@ -1,5 +1,5 @@
 using MySqlConnector;
-using Nextorm.Contexts.LiveCatalog;
+using Nextorm.Generators.LiveCatalog;
 
 if (args.Length != 2 || !Path.IsPathFullyQualified(args[0]))
     throw new ArgumentException("Supply the disposable fixture socket and output directory.");

@@ -1,7 +1,7 @@
-using Nextorm.Contexts.MySql;
-using Nextorm.Contexts.PostgreSql;
-using Nextorm.Contexts.Sqlite;
-using Nextorm.Contexts.SqlServer;
+using Nextorm.Generators.MySql;
+using Nextorm.Generators.PostgreSql;
+using Nextorm.Generators.Sqlite;
+using Nextorm.Generators.SqlServer;
 using Nextorm.Scaffold;
 
 namespace Nextorm.Scaffolding;

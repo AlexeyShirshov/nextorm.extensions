@@ -1,4 +1,4 @@
-using Nextorm.Contexts.ClickHouse;
+using Nextorm.Generators.ClickHouse;
 
 if (args.Length != 1)
     throw new ArgumentException("Supply one generated C# output path.");

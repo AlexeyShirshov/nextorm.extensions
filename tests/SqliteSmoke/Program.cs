@@ -1,5 +1,5 @@
 using Microsoft.Data.Sqlite;
-using Nextorm.Contexts.Sqlite;
+using Nextorm.Generators.Sqlite;
 
 var directory = Directory.CreateTempSubdirectory();
 try

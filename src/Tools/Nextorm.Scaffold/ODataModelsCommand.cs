@@ -1,6 +1,6 @@
 using System.CommandLine;
 using System.Xml;
-using Nextorm.Contexts.OData;
+using Nextorm.Generators.OData;
 
 namespace Nextorm.Scaffold;
 

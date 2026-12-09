@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace Nextorm.Contexts;
+namespace Nextorm.Generators;
 
 internal static class RepositoryContextSource
 {

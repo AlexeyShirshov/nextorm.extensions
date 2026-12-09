@@ -1,4 +1,4 @@
-using Nextorm.Contexts.PostgreSql;
+using Nextorm.Generators.PostgreSql;
 using Nextorm.Extensions.PostgreSql.PgCatalog;
 using NextORM.Core;
 using NextORM.Postgres;

@@ -1,4 +1,4 @@
-using Nextorm.Contexts.MariaDb;
+using Nextorm.Generators.MariaDb;
 
 if (args.Length != 1)
     throw new ArgumentException("Supply one generated C# output path.");

@@ -6,6 +6,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Generators/Nextorm.Contexts.LiveCatalog/Nextorm.Contexts.LiveCatalog.csproj" />
+    <ProjectReference Include="../../src/Generators/Nextorm.Generators.LiveCatalog/Nextorm.Generators.LiveCatalog.csproj" />
   </ItemGroup>
 </Project>

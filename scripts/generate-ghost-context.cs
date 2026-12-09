@@ -1,10 +1,10 @@
 #!/usr/bin/env dotnet
-#:project ../src/Generators/Nextorm.Contexts.MySql/Nextorm.Contexts.MySql.csproj
+#:project ../src/Generators/Nextorm.Generators.MySql/Nextorm.Generators.MySql.csproj
 #:property TargetFramework=net10.0
 #:property PublishAot=false
 
 using System.Text.Json;
-using Nextorm.Contexts.MySql;
+using Nextorm.Generators.MySql;
 
 var tables = JsonSerializer.Deserialize<MySqlTable[]>(Console.In.ReadToEnd())
     ?? throw new InvalidDataException("Expected schema JSON from extract-ghost-schema.cjs.");

@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Nextorm.Contexts;
+namespace Nextorm.Generators;
 
 internal static class RepositoryContextFiles
 {

@@ -1,5 +1,5 @@
 using Microsoft.Data.SqlClient;
-using Nextorm.Contexts.SqlServer;
+using Nextorm.Generators.SqlServer;
 
 var password = Environment.GetEnvironmentVariable("MSSQL_SA_PASSWORD");
 if (args.Length != 1 || password is null ||

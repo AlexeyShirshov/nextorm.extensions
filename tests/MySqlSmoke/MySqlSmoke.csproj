@@ -6,6 +6,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Generators/Nextorm.Contexts.MySql/Nextorm.Contexts.MySql.csproj" />
+    <ProjectReference Include="../../src/Generators/Nextorm.Generators.MySql/Nextorm.Generators.MySql.csproj" />
   </ItemGroup>
 </Project>

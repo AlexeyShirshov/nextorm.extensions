@@ -1,5 +1,5 @@
 using System.Data;
-using Nextorm.Contexts.SqlServer;
+using Nextorm.Generators.SqlServer;
 
 if (args.Length != 1)
     throw new ArgumentException("Supply one generated-source destination.");
