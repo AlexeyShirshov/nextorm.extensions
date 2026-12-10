@@ -179,6 +179,7 @@ case "$package" in
     OpenCode) upstream=anomalyco/opencode ;;
     OpenWebUI) upstream=open-webui/open-webui ;;
     Redmine) upstream=redmine/redmine ;;
+    Rex) upstream=superlogical.com/rex ;;
     T3Code) upstream=pingdotgg/t3code ;;
     WordPress) upstream=WordPress/WordPress ;;
     *) echo "No upstream schema recipe for $package" >&2; exit 1 ;;
@@ -212,6 +213,11 @@ resolve_release() {
         OpenCode)
             # This package maps V2. GitHub's general latest release can point at V1.
             latest_opencode_v2
+            ;;
+        Rex)
+            # Rex releases are served by the Superlogical release API, not GitHub.
+            release="$(download 'https://blob.superlogical.com/api/releases/rex/stable')"
+            tag="$(jq -er '.version' <<< "$release")"
             ;;
         *)
             release="$(latest_release "$upstream")"
@@ -436,6 +442,34 @@ PY
             "redmine:$version" bundle exec rake db:migrate
         REDMINE_POSTGRES_CONNECTION="Host=127.0.0.1;Port=${address##*:};Database=redmine;Username=postgres;Password=nextorm-ci" \
         dotnet run --file scripts/generate-redmine-context.cs
+        ;;
+    Rex)
+        case "$(uname -m)" in
+            x86_64) rex_arch=amd64 ;;
+            aarch64 | arm64) rex_arch=arm64 ;;
+            *) echo "No Rex tarball for architecture $(uname -m)." >&2; exit 1 ;;
+        esac
+        artifact="$(jq -ec --arg arch "$rex_arch" \
+            '.artifacts[] | select(.os == "linux" and .arch == $arch and .filename == ("rex-linux-" + $arch + ".tar.gz"))' \
+            <<< "$release")"
+        download "$(jq -er '.downloadUrl' <<< "$artifact")" -o "$scratch/rex.tar.gz"
+        printf '%s  %s\n' "$(jq -er '.sha256' <<< "$artifact")" "$scratch/rex.tar.gz" \
+            | sha256sum --check --status
+        tar -xzf "$scratch/rex.tar.gz" -C "$scratch"
+        rex_binary="$(find "$scratch" -maxdepth 1 -name rex -type f)"
+        test -n "$rex_binary"
+        test -x "$rex_binary"
+        start_local_server "$rex_binary" server run \
+            --state-dir "$scratch/state" \
+            --listen "unix://$scratch/rex.sock"
+        stop_local_server
+        schema_db="$(find "$scratch/state/servers" -name snapshot.db -print -quit)"
+        test -s "$schema_db"
+        cp -- "$schema_db" "$scratch/schema.sqlite"
+        cp -- "$schema_db-wal" "$scratch/schema.sqlite-wal" 2>/dev/null || true
+        cp -- "$schema_db-shm" "$scratch/schema.sqlite-shm" 2>/dev/null || true
+        dotnet run --file scripts/check-sqlite-schema.cs -- "$scratch/schema.sqlite"
+        dotnet run --file scripts/generate-rex-context.cs -- "$scratch/schema.sqlite"
         ;;
     T3Code)
         download_asset "t3-$version-linux-x64.tar.gz" "$scratch/source.tar.gz"

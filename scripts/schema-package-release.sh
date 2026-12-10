@@ -31,11 +31,17 @@ update_metadata() {
 }
 
 prepare() {
-    local package="$1" output="$2" package_id project package_dir current published versions next major minor baseline
+    local package="$1" output="$2" package_id project package_dir current published versions next major minor baseline http_code
     package_id="Nextorm.Extensions.$package"
     project="$(project_for "$package_id")"
     package_dir="${project%/*}"
     current="$(project_version "$project")"
+    http_code="$(curl --silent --show-error --retry 3 --max-time 30 -o /dev/null -w '%{http_code}' \
+        "https://api.nuget.org/v3-flatcontainer/${package_id,,}/index.json")"
+    if [[ "$http_code" == "404" ]]; then
+        echo "$package_id: not published to NuGet yet; publish $current manually before schema refresh."
+        return
+    fi
     versions="$(curl --fail --silent --show-error --retry 3 --max-time 30 \
         "https://api.nuget.org/v3-flatcontainer/${package_id,,}/index.json")"
     published="$(jq -er --arg pattern "^${version_pattern}$" \

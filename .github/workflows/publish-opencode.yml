@@ -81,6 +81,7 @@ jobs:
           - OpenCode
           - OpenWebUI
           - Redmine
+          - Rex
           - T3Code
           - WordPress
     env:

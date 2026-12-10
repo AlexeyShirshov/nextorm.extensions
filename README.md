@@ -31,7 +31,7 @@ The [publish workflow](.github/workflows/publish-opencode.yml) checks public
 stable releases daily at 04:23 UTC. It uses a fresh database or an upstream
 schema definition. It does not connect to deployments or use application data.
 
-The [schema acquisition script](scripts/scaffold-upstream.sh) covers 16
+The [schema acquisition script](scripts/scaffold-upstream.sh) covers 17
 packages. Orca still requires manual refresh with its [three database
 snapshots](src/RepositoryContext/Nextorm.Extensions.Orca/README.md#regenerate-the-contexts).
 
