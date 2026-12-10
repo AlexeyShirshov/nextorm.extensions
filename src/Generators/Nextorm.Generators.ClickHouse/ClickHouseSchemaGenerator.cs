@@ -54,7 +54,11 @@ public static class ClickHouseSchemaGenerator
             if (!names.Add(column.Name))
                 throw new InvalidDataException($"ClickHouse object {Literal(database)}.{Literal(table)}: duplicate column {Literal(column.Name)}.");
 
-            var clrType = column.NativeType switch
+            // Unwrap one Nullable(T) layer over an already-supported base type.
+            var isNullable = column.NativeType.StartsWith("Nullable(", StringComparison.Ordinal)
+                && column.NativeType.EndsWith(")", StringComparison.Ordinal);
+            var baseType = isNullable ? column.NativeType["Nullable(".Length..^1] : column.NativeType;
+            var clrType = baseType switch
             {
                 "Int8" => "sbyte",
                 "UInt8" => "byte",
@@ -69,6 +73,8 @@ public static class ClickHouseSchemaGenerator
                 _ => throw new InvalidDataException(
                     $"ClickHouse object {Literal(database)}.{Literal(table)}, column {Literal(column.Name)}: unsupported schema type {Literal(column.NativeType)}.")
             };
+            if (isNullable)
+                clrType += "?";
             var initializer = clrType == "byte[]" ? " = [];" : "";
             source.Append(CultureInfo.InvariantCulture,
                 $"    [global::System.ComponentModel.DataAnnotations.Schema.Column({Literal(column.Name)}, TypeName = {Literal(column.NativeType)})]\n    public {clrType} Column{++ordinal} {{ get; set; }}{initializer}\n");

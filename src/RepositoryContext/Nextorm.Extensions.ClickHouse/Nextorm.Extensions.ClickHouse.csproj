@@ -16,6 +16,15 @@
     <PackageReference Include="Nextorm.ClickHouse" Version="1.1.5" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Ship the generator in this package: compile its sources into this assembly
+         (same linked-source pattern as PostgreSqlDateConverter in sibling packages).
+         A ProjectReference would instead create a dependency on the unpublished
+         Nextorm.Generators.ClickHouse package and would not include the type. -->
+    <Compile Include="../../Generators/Nextorm.Generators.ClickHouse/ClickHouseSchemaGenerator.cs" Link="ClickHouseSchemaGenerator.cs" />
+    <Compile Include="../../Generators/RepositoryContextSource.cs" Link="RepositoryContextSource.cs" />
+    <Compile Include="../../Generators/RepositoryContextFiles.cs" Link="RepositoryContextFiles.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 </Project>
