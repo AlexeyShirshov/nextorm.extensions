@@ -1079,16 +1079,25 @@ internal sealed class Archive(Options options, string approvedSchema, ArchiveLog
                 throw new InvalidOperationException($"{table.Name} differs from the committed archive; nothing deleted.");
             }
         }
-        // The two SQLite TVFs take columns from preceding sources (NextORM #415).
-        if (await source.Context.FromSql("""
-            SELECT 1 FROM temp.keys_pick p
-            CROSS JOIN main.instruction_state i ON i.session_id=p.id
-            CROSS JOIN json_each(json_array(json(i.initial_values), json(i.current_values))) states
-            CROSS JOIN json_each(states.value) refs
-            LEFT JOIN main.instruction_blob s ON s.hash=refs.value
-            LEFT JOIN archive.instruction_blob d ON d.hash=refs.value
-            WHERE s.hash IS NULL OR d.hash IS NULL OR s.value IS NOT d.value
-            """).AnyAsync(source.Token))
+        // Every blob referenced by a picked session's instruction state must exist in both
+        // databases with identical content. The check runs on a fresh context: preparing a
+        // correlated TVF chain on an already-used context fails in NextORM 1.1.5 (the render
+        // frame loses the second json_each's slot), and by verification time this script's
+        // context has prepared many queries.
+        using var verifyDb = source.FreshContext();
+        if (await verifyDb.From<InstructionState>()
+            .CrossJoin(i => SqlFunctions.Sqlite.json_each(SqlFunctions.Sqlite.json_array(
+                SqlFunctions.Sqlite.json(i.InitialValues),
+                SqlFunctions.Sqlite.json(i.CurrentValues))))
+            .CrossJoin(row => SqlFunctions.Sqlite.json_each(row.Item2.Value))
+            .CrossJoin(verifyDb.From<PickedKey>())
+            .LeftJoin(verifyDb.From<InstructionBlob>(), (row, blob) => blob.Hash == row.Item3.Value)
+            .LeftJoin(verifyDb.From<InstructionBlob>().WithDatabase("archive"),
+                (row, blob) => blob.Hash == row.Item3.Value)
+            .Where(row => row.Item1.SessionId == row.Item4.Id &&
+                (row.Item5.Hash == null || row.Item6.Hash == null ||
+                    SqlFunctions.Sql.is_distinct_from(row.Item5.Value, row.Item6.Value)))
+            .AnyAsync(source.Token))
         {
             throw new InvalidOperationException("Referenced instructions differ from the archive; nothing deleted.");
         }
@@ -1227,6 +1236,18 @@ internal sealed class Db : IDisposable
         _transaction = _connection.BeginTransaction(deferred);
         ((ITransactionManager)Context).UseTransaction(_transaction);
         return _transaction;
+    }
+
+    // A throwaway context over the same connection (which it does not dispose), enlisted in the
+    // ambient transaction when there is one. Used by VerifyRowsAsync (see the comment there).
+    internal SqliteDataContext FreshContext()
+    {
+        var context = new SqliteDataContext(_connection, new DataContextBuilder().UseQuotedIdentifiers());
+        if (_transaction is not null)
+        {
+            ((ITransactionManager)context).UseTransaction(_transaction);
+        }
+        return context;
     }
 
     internal void RequireReadOnly(string alias)
