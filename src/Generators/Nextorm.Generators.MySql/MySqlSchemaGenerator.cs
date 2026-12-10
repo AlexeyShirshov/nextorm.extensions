@@ -177,7 +177,8 @@ public static class MySqlSchemaGenerator
                 throw new InvalidDataException($"MySQL object {Literal(schema)}.{Literal(table)}: duplicate column {Literal(column.Name)}.");
 
             var declaration = column.Declaration.Trim().ToLowerInvariant();
-            var type = clrType?.Invoke(column.Name, column.Declaration) ?? (declaration switch
+            var lookup = StripDisplayWidth(declaration);
+            var type = clrType?.Invoke(column.Name, column.Declaration) ?? (lookup switch
             {
                 "int" => "int",
                 "int unsigned" => "uint",
@@ -216,6 +217,26 @@ public static class MySqlSchemaGenerator
     {
         // Validate the complete mapping before opening any destination or temporary file.
         RepositoryContextFiles.WriteAtomically(destination, source);
+    }
+
+    // Integer display width (int(11)) does not change the mapped type, so it is
+    // removed before the supported-type lookup. Significant length/precision
+    // parameters and unsupported base types are left for the lookup to reject.
+    private static string StripDisplayWidth(string declaration)
+    {
+        var open = declaration.IndexOf('(');
+        if (open < 0 || declaration[..open] is not ("int" or "bigint" or "smallint"))
+            return declaration;
+        var close = declaration.IndexOf(')', open);
+        if (close < 0)
+            return declaration;
+        var width = declaration.AsSpan(open + 1, close - open - 1);
+        if (width.IsEmpty)
+            return declaration;
+        foreach (var digit in width)
+            if (!char.IsAsciiDigit(digit))
+                return declaration;
+        return declaration[..open] + declaration[(close + 1)..];
     }
 
     private static bool IsVarchar(string declaration) =>

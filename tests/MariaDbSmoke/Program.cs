@@ -30,7 +30,54 @@ catch (InvalidDataException exception) when (
     Require(previous.AsSpan().SequenceEqual(File.ReadAllBytes(args[0])), "previous output preserved");
 }
 Console.WriteLine("Case 2 complete: reason-specific refusal and byte-identical prior output.");
-Console.WriteLine("Selected: 2; completed: 2; failed: 0; skipped: 0.");
+
+// Case 3 (issue #3): any display width on an already-supported base type maps
+// to that base type, preserving the catalog declaration as TypeName.
+MariaDbColumn[] widthColumns =
+[
+    new("id", "int(11)", false),
+    new("quantity", "int(5)", true),
+    new("label", "text", false),
+    new("big", "bigint(20)", false),
+    new("big_alt", "bigint(19)", false),
+    new("big_unsigned", "bigint(20) unsigned", true),
+    new("medium", "mediumint(9)", false),
+    new("medium_unsigned", "mediumint(8) unsigned", true),
+    new("int_unsigned", "int(10) unsigned", false),
+];
+MariaDbSchemaGenerator.Generate("fixture", "scaffold_inventory", widthColumns, "id", args[0]);
+var widthSource = File.ReadAllText(args[0]);
+Require(widthSource.Contains("public int Column1", StringComparison.Ordinal) &&
+    widthSource.Contains("public int? Column2", StringComparison.Ordinal) &&
+    widthSource.Contains("public string Column3", StringComparison.Ordinal) &&
+    widthSource.Contains("public long Column4", StringComparison.Ordinal) &&
+    widthSource.Contains("public long Column5", StringComparison.Ordinal) &&
+    widthSource.Contains("public ulong? Column6", StringComparison.Ordinal) &&
+    widthSource.Contains("public int Column7", StringComparison.Ordinal) &&
+    widthSource.Contains("public uint? Column8", StringComparison.Ordinal) &&
+    widthSource.Contains("public uint Column9", StringComparison.Ordinal),
+    "display width preserves the base type and declared nullability");
+Require(widthSource.Contains("Column(\"id\", TypeName = \"int(11)\")", StringComparison.Ordinal) &&
+    widthSource.Contains("Column(\"quantity\", TypeName = \"int(5)\")", StringComparison.Ordinal),
+    "catalog declaration preserved as TypeName");
+Console.WriteLine("Case 3 complete: display-width types map to their base types with declared nullability.");
+
+// Case 4 (issue #3 boundary): stripping display width adds no new base type.
+var widthPrevious = File.ReadAllBytes(args[0]);
+try
+{
+    MariaDbSchemaGenerator.Generate("fixture", "scaffold_inventory",
+        [.. widthColumns, new("small", "smallint(6)", false)], "id", args[0]);
+    throw new InvalidOperationException("Unsafe type smallint(6) was not refused.");
+}
+catch (InvalidDataException exception) when (
+    exception.Message.Contains("""column "small": unsupported schema type "smallint(6)".""",
+        StringComparison.Ordinal))
+{
+    Require(widthPrevious.AsSpan().SequenceEqual(File.ReadAllBytes(args[0])), "previous output preserved");
+}
+Console.WriteLine("Case 4 complete: an unsupported base type with display width remains refused.");
+Console.WriteLine("Selected: 4; completed: 4; failed: 0; skipped: 0.");
 
 static void Require(bool condition, string reason)
 {

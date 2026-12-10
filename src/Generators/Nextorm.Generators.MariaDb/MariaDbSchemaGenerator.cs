@@ -68,12 +68,12 @@ public static class MariaDbSchemaGenerator
                 throw new InvalidDataException($"MariaDB object {objectName}: duplicate column {Literal(column.Name)}.");
 
             var declaration = column.Declaration.Trim().ToLowerInvariant();
-            var type = declaration switch
+            var type = StripDisplayWidth(declaration) switch
             {
-                "int" or "int(11)" or "mediumint" or "mediumint(9)" => "int",
-                "int unsigned" or "int(10) unsigned" or "mediumint unsigned" or "mediumint(8) unsigned" => "uint",
-                "bigint" or "bigint(20)" => "long",
-                "bigint unsigned" or "bigint(20) unsigned" => "ulong",
+                "int" or "mediumint" => "int",
+                "int unsigned" or "mediumint unsigned" => "uint",
+                "bigint" => "long",
+                "bigint unsigned" => "ulong",
                 "text" => "string",
                 _ when IsVarchar(declaration) => "string",
                 _ => throw new InvalidDataException(
@@ -99,6 +99,26 @@ public static class MariaDbSchemaGenerator
         source.Append("}\n");
         RepositoryContextSource.Append(source, "MariaDbRepositoryContext", [className]);
         RepositoryContextFiles.WriteAtomically(destination, source);
+    }
+
+    // Integer display width (int(11)) does not change the mapped type, so it is
+    // removed before the supported-type lookup. Significant length/precision
+    // parameters and unsupported base types are left for the lookup to reject.
+    private static string StripDisplayWidth(string declaration)
+    {
+        var open = declaration.IndexOf('(');
+        if (open < 0 || declaration[..open] is not ("int" or "mediumint" or "bigint"))
+            return declaration;
+        var close = declaration.IndexOf(')', open);
+        if (close < 0)
+            return declaration;
+        var width = declaration.AsSpan(open + 1, close - open - 1);
+        if (width.IsEmpty)
+            return declaration;
+        foreach (var digit in width)
+            if (!char.IsAsciiDigit(digit))
+                return declaration;
+        return declaration[..open] + declaration[(close + 1)..];
     }
 
     private static bool IsVarchar(string declaration) =>
