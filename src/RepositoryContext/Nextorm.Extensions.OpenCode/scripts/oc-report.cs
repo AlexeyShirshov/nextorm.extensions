@@ -1,5 +1,6 @@
 #:package Nextorm.Extensions.OpenCode@2.3.2
 #:package nextorm.sqlite@1.1.5
+#:package nextorm.extensions@1.1.5
 #:property Nullable=enable
 
 // oc-report: сводка по сессиям OpenCode из opencode.db — без Python и без raw SQL.
@@ -13,6 +14,7 @@ using Microsoft.Data.Sqlite;
 using NextORM.Core;
 using NextORM.Sqlite;
 using Nextorm.Extensions.OpenCode;
+using NextORM.Extensions;
 
 var opts = Options.Parse(args);
 var since = DateTimeOffset.UtcNow.AddDays(-opts.Days).ToUnixTimeMilliseconds();
@@ -77,13 +79,7 @@ if (opts.Agent is not null)
 // Агрегация в SQL: model — JSON, поэтому ключ группы извлекается json_extract,
 // а не сравнивается как текст (иначе одна модель распадается на несколько групп).
 var byModel = await aggQuery
-    .GroupBy(s => new
-    {
-        Provider = SqlFunctions.Sqlite.json_extract<string>(s.Model, "$.providerID"),
-        Id = SqlFunctions.Sqlite.json_extract<string>(s.Model, "$.id"),
-        s.IdleOutcome,
-    })
-    .Select(s => new
+    .SelectGroup(s => new
     {
         Provider = SqlFunctions.Sqlite.json_extract<string>(s.Model, "$.providerID"),
         Id = SqlFunctions.Sqlite.json_extract<string>(s.Model, "$.id"),
