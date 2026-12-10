@@ -1,5 +1,5 @@
-#:package Nextorm.Extensions.OpenCode@2.3.0
-#:package nextorm.sqlite@1.1.4
+#:package Nextorm.Extensions.OpenCode@2.3.2
+#:package nextorm.sqlite@1.1.5
 #:property Nullable=enable
 
 // oc-report: сводка по сессиям OpenCode из opencode.db — без Python и без raw SQL.

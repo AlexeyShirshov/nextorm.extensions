@@ -11,7 +11,7 @@
     <DefineConstants Condition="'$(PublishAot)' == 'true'">$(DefineConstants);NATIVE_AOT</DefineConstants>
     <ToolCommandName>dotnet-nextorm</ToolCommandName>
     <PackageId>Nextorm.Scaffold</PackageId>
-    <PackageVersion>1.1.3</PackageVersion>
+    <PackageVersion>1.1.4</PackageVersion>
     <Description>Scaffold Nextorm repository contexts from databases and C# models from OData metadata.</Description>
     <RepositoryUrl>https://github.com/AlexeyShirshov/nextorm.extensions</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

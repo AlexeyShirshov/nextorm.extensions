@@ -1,5 +1,5 @@
-#:package Nextorm.Extensions.OpenCode@2.3.0
-#:package Nextorm.Extensions.Sqlite@1.0.1
+#:package Nextorm.Extensions.OpenCode@2.3.2
+#:package Nextorm.Extensions.Sqlite@1.0.2
 #:package System.CommandLine@3.0.0
 #:property TargetFramework=net11.0
 #:property PublishAot=false
@@ -21,7 +21,7 @@ using SQLitePCL;
 
 internal static class ArchiveCli
 {
-    private const string ApprovedSchema = "b1504e37c5fbf91ea14080d227f7dc97c3491005e31156f0e30222f5df92024c";
+    private const string ApprovedSchema = "4691357e3ec59703504c5b6d3095f884e1eadb222804a540306a4f6df19169b0";
 
     public static Task<int> Main(string[] args) => RunAsync(args, ApprovedSchema);
 
@@ -422,13 +422,12 @@ internal sealed class Archive(Options options, string approvedSchema, ArchiveLog
             SqlFunctions.Sql.@in(row.Id!, source.Context.From<CopyKey>().Select(k => k.Id))),
         Map<Message>("message", "session_id", filter: source => row =>
             SqlFunctions.Sql.@in(row.SessionId, source.Context.From<CopyKey>().Select(k => k.Id))),
-        // Correlated EXISTS: filtering through the message entity keeps one @in level,
-        // because a nested @in inside @in overflows the translator (nextorm#491).
-        Map<Part>("part", "session_id", filter: source => part =>
-            source.Context.From<Message>()
-                .Where(message => message.Id == part.MessageId &&
-                    SqlFunctions.Sql.@in(message.SessionId!, source.Context.From<CopyKey>().Select(k => k.Id)))
-                .Any()),
+        // The legacy foreign key cascades by message_id, not the redundant session_id,
+        // so parts are picked through their owning message (nested @in works since 1.1.5, nextorm#491).
+        Map<Part>("part", "session_id", filter: source => row =>
+            SqlFunctions.Sql.@in(row.MessageId!, source.Context.From<Message>()
+                .Where(message => SqlFunctions.Sql.@in(message.SessionId!, source.Context.From<CopyKey>().Select(k => k.Id)))
+                .Select(message => message.Id!))),
         Map<Todo>("todo", "session_id", filter: source => row =>
             SqlFunctions.Sql.@in(row.SessionId, source.Context.From<CopyKey>().Select(k => k.Id))),
         Map<SessionShare>("session_share", "session_id", filter: source => row =>
@@ -970,20 +969,70 @@ internal sealed class Archive(Options options, string approvedSchema, ArchiveLog
                 .Values(keys).BulkInsertAsync(source.Token);
     }
 
-    private static string Selected(string alias, Table table, string pickedKeys = "keys_pick")
+    private static async Task<List<Dictionary<string, object?>>> FilteredRowsAsync(
+        Db source, Table table, string alias, IReadOnlyCollection<string> columns)
     {
+        var db = source.Context;
+        var untyped = ((IDataContext)db).From(table.Name).WithDatabase(alias);
+        EntityBuilder<TableAlias> filtered;
         if (table.Name == "part")
         {
             // The legacy foreign key cascades by message_id, not the redundant session_id.
-            return $"""
-                FROM temp.{pickedKeys} p
-                CROSS JOIN {alias}.message m ON m.session_id=p.id
-                CROSS JOIN {alias}.part s ON s.message_id=m.id
-                """;
+            filtered = untyped.Where(t => SqlFunctions.Sql.@in(t["message_id"].AsString!,
+                db.From<Message>().WithDatabase(alias)
+                    .Where(message => SqlFunctions.Sql.@in(message.SessionId!, db.From<PickedKey>().Select(k => k.Id)))
+                    .Select(message => message.Id!)));
         }
-        var keys = table.Target == "pick" ? pickedKeys : $"keys_{table.Target}";
-        return table.Column is null ? $"FROM {alias}.{table.Name} s" :
-            $"FROM temp.{keys} p CROSS JOIN {alias}.{table.Name} s ON s.{table.Column}=p.id";
+        else if (table.Target == "hash")
+        {
+            var column = table.Column!;
+            filtered = untyped.Where(t => SqlFunctions.Sql.@in(t[column].AsString!,
+                db.From<HashKey>().Select(k => k.Id)));
+        }
+        else
+        {
+            var column = table.Column!;
+            filtered = untyped.Where(t => SqlFunctions.Sql.@in(t[column].AsString!,
+                db.From<PickedKey>().Select(k => k.Id)));
+        }
+        var rows = await filtered.BindEntity<DynamicRow>(columns).ToListAsync(source.Token);
+        return rows.Select(row => row.Columns).ToList();
+    }
+
+    private static bool RowsEqual(
+        List<Dictionary<string, object?>> left, List<Dictionary<string, object?>> right, string[] keys)
+    {
+        if (left.Count != right.Count)
+        {
+            return false;
+        }
+        var rightByKey = new Dictionary<string, Dictionary<string, object?>>(right.Count, StringComparer.Ordinal);
+        foreach (var row in right)
+        {
+            rightByKey[RowKey(row, keys)] = row;
+        }
+        return left.All(row => rightByKey.TryGetValue(RowKey(row, keys), out var other) && ColumnsEqual(row, other));
+
+        static string RowKey(Dictionary<string, object?> row, string[] keys) =>
+            string.Join("\u001f", keys.Select(key => KeyComponent(row[key])));
+
+        static string KeyComponent(object? value) => value switch
+        {
+            null => "<null>",
+            byte[] bytes => Convert.ToHexString(bytes),
+            _ => Convert.ToString(value, CultureInfo.InvariantCulture) ?? "<null>",
+        };
+
+        static bool ColumnsEqual(Dictionary<string, object?> left, Dictionary<string, object?> right) =>
+            left.Count == right.Count && left.All(pair =>
+                right.TryGetValue(pair.Key, out var other) && ValueEqual(pair.Value, other));
+
+        static bool ValueEqual(object? left, object? right) => (left, right) switch
+        {
+            (null, null) => true,
+            (byte[] leftBytes, byte[] rightBytes) => leftBytes.AsSpan().SequenceEqual(rightBytes),
+            _ => Equals(left, right),
+        };
     }
 
     private static async Task VerifyPartOwnershipAsync(Db source)
@@ -1003,28 +1052,31 @@ internal sealed class Archive(Options options, string approvedSchema, ArchiveLog
 
     private async Task VerifyRowsAsync(Db source)
     {
-        // Compare every physical column, including those that aren't part of an entity mapping.
+        // Compare every physical column, including those that aren't part of an entity mapping:
+        // read the picked rows from both databases as dynamic rows and compare them by primary key.
+        var catalog = new SqliteRepositoryContext(source.Context);
         foreach (var table in VerifiedTables)
         {
-            var columns = source.Query($"PRAGMA main.table_info({Q(table.Name)})",
-                row => (Name: Q(row.GetString(1)), Key: row.GetInt64(5) != 0));
-            var keys = string.Join(" AND ", columns.Where(c => c.Key).Select(c => $"d.{c.Name}=s.{c.Name}"));
-            var values = string.Join(" AND ", columns.Where(c => !c.Key)
-                .Select(c => $"d.{c.Name} COLLATE BINARY IS s.{c.Name}"));
+            var tableNames = new[] { table.Name };
+            var physical = catalog.TableXinfo
+                .Where(column => tableNames.Contains(column.TableArgument))
+                .ToList()
+                .OrderBy(column => column.Column0)
+                .ToList();
+            var columns = physical.Select(column => column.Column1).ToArray();
+            var keys = physical.Where(column => column.Column5 > 0)
+                .OrderBy(column => column.Column5)
+                .Select(column => column.Column1)
+                .ToArray();
             if (keys.Length == 0)
             {
                 throw new InvalidOperationException($"Missing primary key on {table.Name}.");
             }
-            foreach (var (left, right) in new[] { ("main", "archive"), ("archive", "main") })
+            var main = await FilteredRowsAsync(source, table, "main", columns);
+            var archive = await FilteredRowsAsync(source, table, "archive", columns);
+            if (!RowsEqual(main, archive, keys))
             {
-                if (await source.Context.FromSql($"""
-                    SELECT 1 {Selected(left, table)} WHERE NOT EXISTS (
-                        SELECT 1 FROM {right}.{table.Name} d WHERE {keys} AND {(values.Length == 0 ? "1" : values)}
-                    )
-                    """).AnyAsync(source.Token))
-                {
-                    throw new InvalidOperationException($"{table.Name} differs from the committed archive; nothing deleted.");
-                }
+                throw new InvalidOperationException($"{table.Name} differs from the committed archive; nothing deleted.");
             }
         }
         // The two SQLite TVFs take columns from preceding sources (NextORM #415).
@@ -1096,7 +1148,6 @@ internal sealed class Archive(Options options, string approvedSchema, ArchiveLog
     }
 
     private static string Hash(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
-    private static string Q(string name) => $"\"{name.Replace("\"", "\"\"")}\"";
 
     private sealed record Table(string Name, string? Column, string? Target, Func<Db, Db, ArchiveLog, Task<int>> Copy);
     private sealed record Batch(int Eligible, int EligibleWithinLimit, List<string> Ids, HashSet<string>? MoveIds);
@@ -1125,6 +1176,12 @@ internal sealed class Archive(Options options, string approvedSchema, ArchiveLog
     }
     [Table("keys_hash", Schema = "temp")]
     internal sealed record HashKey([property: Column("id")] string Id);
+
+    // Bound to an untyped source by FilteredRowsAsync: every physical column lands in the store.
+    internal sealed class DynamicRow
+    {
+        [DynamicColumns] public Dictionary<string, object?> Columns { get; set; } = new();
+    }
 }
 
 internal sealed class Db : IDisposable

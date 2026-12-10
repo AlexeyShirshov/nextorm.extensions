@@ -3,7 +3,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Nullable>enable</Nullable>
-    <PackageVersion>2.1.1</PackageVersion>
+    <PackageVersion>2.1.2</PackageVersion>
     <PackageId>Nextorm.Extensions.Grafana</PackageId>
     <IsPackable>true</IsPackable>
     <RepositoryUrl>https://github.com/AlexeyShirshov/nextorm.extensions</RepositoryUrl>
@@ -12,7 +12,7 @@
     <Description>Nextorm repository context for the Grafana OSS 13.4.0 SQLite schema.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Nextorm.Sqlite" Version="1.1.4" />
+    <PackageReference Include="Nextorm.Sqlite" Version="1.1.5" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
