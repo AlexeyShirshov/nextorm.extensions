@@ -7,7 +7,6 @@ namespace Nextorm.Extensions.Immich;
 [global::System.ComponentModel.DataAnnotations.Schema.Table("geodata_places", Schema = "public")]
 public class GeodataPlaces
 {
-    [global::System.ComponentModel.DataAnnotations.Key]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("id", TypeName = "integer")]
     public int Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("name", TypeName = "character varying(200)")]

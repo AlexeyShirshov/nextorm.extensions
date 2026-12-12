@@ -16,6 +16,7 @@ public class ProjectIssue
     public long? ProjectId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("project_board_id", Order = 3, TypeName = "INTEGER")]
     public long? ProjectBoardId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("sorting", Order = 4, TypeName = "INTEGER")]
     public long Sorting { get; set; }
 }

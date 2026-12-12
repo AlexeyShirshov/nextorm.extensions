@@ -12,10 +12,12 @@ public class DocumentSyncExecutions
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("queueId", Order = 1, TypeName = "INTEGER")]
     public long QueueId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'unknown'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 2, TypeName = "TEXT")]
     public string Status { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("result", Order = 3, TypeName = "TEXT")]
     public string? Result { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
 

@@ -14,8 +14,10 @@ public class SystemSettings
     public string Label { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("value", Order = 2, TypeName = "TEXT")]
     public string? Value { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 3, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
 }

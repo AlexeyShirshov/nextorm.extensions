@@ -20,8 +20,10 @@ public class Package
     public string Name { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lower_name", Order = 5, TypeName = "TEXT")]
     public string LowerName { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("semver_compatible", Order = 6, TypeName = "INTEGER")]
     public long SemverCompatible { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_internal", Order = 7, TypeName = "INTEGER")]
     public long IsInternal { get; set; }
 }

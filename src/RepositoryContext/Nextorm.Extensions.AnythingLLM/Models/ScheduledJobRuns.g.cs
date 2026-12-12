@@ -12,12 +12,14 @@ public class ScheduledJobRuns
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("jobId", Order = 1, TypeName = "INTEGER")]
     public long JobId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'queued'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 2, TypeName = "TEXT")]
     public string Status { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("result", Order = 3, TypeName = "TEXT")]
     public string? Result { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("error", Order = 4, TypeName = "TEXT")]
     public string? Error { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("startedAt", Order = 5, TypeName = "DATETIME")]
     public global::System.DateTime StartedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("completedAt", Order = 6, TypeName = "DATETIME")]

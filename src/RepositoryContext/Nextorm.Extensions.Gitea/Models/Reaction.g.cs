@@ -18,6 +18,7 @@ public class Reaction
     public long? CommentId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 4, TypeName = "INTEGER")]
     public long UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("original_author_id", Order = 5, TypeName = "INTEGER")]
     public long OriginalAuthorId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("original_author", Order = 6, TypeName = "TEXT")]

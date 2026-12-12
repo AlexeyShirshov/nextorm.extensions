@@ -10,14 +10,19 @@ public class TeamInvite
     [global::System.ComponentModel.DataAnnotations.Key]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("id", Order = 0, TypeName = "INTEGER")]
     public long Id { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("token", Order = 1, TypeName = "TEXT")]
     public string Token { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("inviter_id", Order = 2, TypeName = "INTEGER")]
     public long InviterId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("org_id", Order = 3, TypeName = "INTEGER")]
     public long OrgId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("team_id", Order = 4, TypeName = "INTEGER")]
     public long TeamId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("email", Order = 5, TypeName = "TEXT")]
     public string Email { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 6, TypeName = "INTEGER")]

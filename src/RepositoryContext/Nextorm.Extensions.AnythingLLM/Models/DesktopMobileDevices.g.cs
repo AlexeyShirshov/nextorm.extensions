@@ -16,10 +16,12 @@ public class DesktopMobileDevices
     public string DeviceName { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("token", Order = 3, TypeName = "TEXT")]
     public string Token { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("approved", Order = 4, TypeName = "BOOLEAN")]
     public bool Approved { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("userId", Order = 5, TypeName = "INTEGER")]
     public long? UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
 

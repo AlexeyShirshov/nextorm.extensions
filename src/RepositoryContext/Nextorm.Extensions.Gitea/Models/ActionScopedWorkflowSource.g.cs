@@ -10,8 +10,10 @@ public class ActionScopedWorkflowSource
     [global::System.ComponentModel.DataAnnotations.Key]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("id", Order = 0, TypeName = "INTEGER")]
     public long Id { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("owner_id", Order = 1, TypeName = "INTEGER")]
     public long OwnerId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("source_repo_id", Order = 2, TypeName = "INTEGER")]
     public long SourceRepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("workflow_configs", Order = 3, TypeName = "TEXT")]

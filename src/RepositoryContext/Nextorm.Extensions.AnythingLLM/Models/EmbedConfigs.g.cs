@@ -12,16 +12,21 @@ public class EmbedConfigs
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uuid", Order = 1, TypeName = "TEXT")]
     public string Uuid { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enabled", Order = 2, TypeName = "BOOLEAN")]
     public bool Enabled { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'query'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("chat_mode", Order = 3, TypeName = "TEXT")]
     public string ChatMode { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("allowlist_domains", Order = 4, TypeName = "TEXT")]
     public string? AllowlistDomains { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("allow_model_override", Order = 5, TypeName = "BOOLEAN")]
     public bool AllowModelOverride { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("allow_temperature_override", Order = 6, TypeName = "BOOLEAN")]
     public bool AllowTemperatureOverride { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("allow_prompt_override", Order = 7, TypeName = "BOOLEAN")]
     public bool AllowPromptOverride { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("max_chats_per_day", Order = 8, TypeName = "INTEGER")]
@@ -34,8 +39,10 @@ public class EmbedConfigs
     public long? CreatedBy { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("usersId", Order = 12, TypeName = "INTEGER")]
     public long? UsersId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 13, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("20")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("message_limit", Order = 14, TypeName = "INTEGER")]
     public long? MessageLimit { get; set; }
 

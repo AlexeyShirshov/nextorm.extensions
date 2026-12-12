@@ -44,16 +44,22 @@ public class Repository2
     public long? NumPulls { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_closed_pulls", Order = 17, TypeName = "INTEGER")]
     public long? NumClosedPulls { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_milestones", Order = 18, TypeName = "INTEGER")]
     public long NumMilestones { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_closed_milestones", Order = 19, TypeName = "INTEGER")]
     public long NumClosedMilestones { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_projects", Order = 20, TypeName = "INTEGER")]
     public long NumProjects { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_closed_projects", Order = 21, TypeName = "INTEGER")]
     public long NumClosedProjects { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_action_runs", Order = 22, TypeName = "INTEGER")]
     public long NumActionRuns { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_closed_action_runs", Order = 23, TypeName = "INTEGER")]
     public long NumClosedActionRuns { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_private", Order = 24, TypeName = "INTEGER")]
@@ -64,28 +70,37 @@ public class Repository2
     public long? IsArchived { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_mirror", Order = 27, TypeName = "INTEGER")]
     public long? IsMirror { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 28, TypeName = "INTEGER")]
     public long Status { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_fork", Order = 29, TypeName = "INTEGER")]
     public long IsFork { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("fork_id", Order = 30, TypeName = "INTEGER")]
     public long? ForkId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_template", Order = 31, TypeName = "INTEGER")]
     public long IsTemplate { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("template_id", Order = 32, TypeName = "INTEGER")]
     public long? TemplateId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("size", Order = 33, TypeName = "INTEGER")]
     public long Size { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("git_size", Order = 34, TypeName = "INTEGER")]
     public long GitSize { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lfs_size", Order = 35, TypeName = "INTEGER")]
     public long LfsSize { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_fsck_enabled", Order = 36, TypeName = "INTEGER")]
     public long IsFsckEnabled { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("close_issues_via_commit_in_any_branch", Order = 37, TypeName = "INTEGER")]
     public long CloseIssuesViaCommitInAnyBranch { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("topics", Order = 38, TypeName = "TEXT")]
     public string? Topics { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'sha1'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("object_format_name", Order = 39, TypeName = "TEXT")]
     public string ObjectFormatName { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("trust_model", Order = 40, TypeName = "INTEGER")]
@@ -96,6 +111,7 @@ public class Repository2
     public long? CreatedUnix { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_unix", Order = 43, TypeName = "INTEGER")]
     public long? UpdatedUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("archived_unix", Order = 44, TypeName = "INTEGER")]
     public long? ArchivedUnix { get; set; }
 }

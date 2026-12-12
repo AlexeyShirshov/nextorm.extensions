@@ -18,14 +18,17 @@ public class ScheduledJobs
     public string? Tools { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("schedule", Order = 4, TypeName = "TEXT")]
     public string Schedule { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("true")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enabled", Order = 5, TypeName = "BOOLEAN")]
     public bool Enabled { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastRunAt", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime? LastRunAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("nextRunAt", Order = 7, TypeName = "DATETIME")]
     public global::System.DateTime? NextRunAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 8, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updatedAt", Order = 9, TypeName = "DATETIME")]
     public global::System.DateTime UpdatedAt { get; set; }
 }

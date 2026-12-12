@@ -42,14 +42,18 @@ public class ActionRun
     public string? TriggerEvent { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 16, TypeName = "INTEGER")]
     public long? Status { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("version", Order = 17, TypeName = "INTEGER")]
     public long? Version { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("raw_concurrency", Order = 18, TypeName = "TEXT")]
     public string? RawConcurrency { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("workflow_repo_id", Order = 19, TypeName = "INTEGER")]
     public long WorkflowRepoId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("workflow_commit_sha", Order = 20, TypeName = "TEXT")]
     public string WorkflowCommitSha { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_scoped_run", Order = 21, TypeName = "INTEGER")]
     public long IsScopedRun { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("started", Order = 22, TypeName = "INTEGER")]
@@ -58,6 +62,7 @@ public class ActionRun
     public long? Stopped { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("previous_duration", Order = 24, TypeName = "INTEGER")]
     public long? PreviousDuration { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("latest_attempt_id", Order = 25, TypeName = "INTEGER")]
     public long LatestAttemptId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created", Order = 26, TypeName = "INTEGER")]

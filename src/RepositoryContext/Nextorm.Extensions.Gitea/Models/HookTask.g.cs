@@ -16,6 +16,7 @@ public class HookTask
     public string? Uuid { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("payload_content", Order = 3, TypeName = "TEXT")]
     public string? PayloadContent { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("payload_version", Order = 4, TypeName = "INTEGER")]
     public long? PayloadVersion { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("event_type", Order = 5, TypeName = "TEXT")]

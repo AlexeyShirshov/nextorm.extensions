@@ -36,10 +36,13 @@ public class ActionRunner
     public long? LastActive { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("agent_labels", Order = 13, TypeName = "TEXT")]
     public string? AgentLabels { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("ephemeral", Order = 14, TypeName = "INTEGER")]
     public long Ephemeral { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_disabled", Order = 15, TypeName = "INTEGER")]
     public long IsDisabled { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("has_cancelling_support", Order = 16, TypeName = "INTEGER")]
     public long HasCancellingSupport { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created", Order = 17, TypeName = "INTEGER")]

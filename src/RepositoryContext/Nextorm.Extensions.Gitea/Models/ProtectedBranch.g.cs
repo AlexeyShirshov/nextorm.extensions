@@ -14,8 +14,10 @@ public class ProtectedBranch
     public long? RepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("branch_name", Order = 2, TypeName = "TEXT")]
     public string? BranchName { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("priority", Order = 3, TypeName = "INTEGER")]
     public long Priority { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("can_push", Order = 4, TypeName = "INTEGER")]
     public long CanPush { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enable_whitelist", Order = 5, TypeName = "INTEGER")]
@@ -24,60 +26,77 @@ public class ProtectedBranch
     public string? WhitelistUserIDs { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("whitelist_team_i_ds", Order = 7, TypeName = "TEXT")]
     public string? WhitelistTeamIDs { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enable_merge_whitelist", Order = 8, TypeName = "INTEGER")]
     public long EnableMergeWhitelist { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("whitelist_deploy_keys", Order = 9, TypeName = "INTEGER")]
     public long WhitelistDeployKeys { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("merge_whitelist_user_i_ds", Order = 10, TypeName = "TEXT")]
     public string? MergeWhitelistUserIDs { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("merge_whitelist_team_i_ds", Order = 11, TypeName = "TEXT")]
     public string? MergeWhitelistTeamIDs { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enable_bypass_allowlist", Order = 12, TypeName = "INTEGER")]
     public long EnableBypassAllowlist { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("bypass_allowlist_user_i_ds", Order = 13, TypeName = "TEXT")]
     public string? BypassAllowlistUserIDs { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("bypass_allowlist_team_i_ds", Order = 14, TypeName = "TEXT")]
     public string? BypassAllowlistTeamIDs { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("can_force_push", Order = 15, TypeName = "INTEGER")]
     public long CanForcePush { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enable_force_push_allowlist", Order = 16, TypeName = "INTEGER")]
     public long EnableForcePushAllowlist { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("force_push_allowlist_user_i_ds", Order = 17, TypeName = "TEXT")]
     public string? ForcePushAllowlistUserIDs { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("force_push_allowlist_team_i_ds", Order = 18, TypeName = "TEXT")]
     public string? ForcePushAllowlistTeamIDs { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("force_push_allowlist_deploy_keys", Order = 19, TypeName = "INTEGER")]
     public long ForcePushAllowlistDeployKeys { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enable_status_check", Order = 20, TypeName = "INTEGER")]
     public long EnableStatusCheck { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status_check_contexts", Order = 21, TypeName = "TEXT")]
     public string? StatusCheckContexts { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enable_approvals_whitelist", Order = 22, TypeName = "INTEGER")]
     public long EnableApprovalsWhitelist { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("approvals_whitelist_user_i_ds", Order = 23, TypeName = "TEXT")]
     public string? ApprovalsWhitelistUserIDs { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("approvals_whitelist_team_i_ds", Order = 24, TypeName = "TEXT")]
     public string? ApprovalsWhitelistTeamIDs { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("required_approvals", Order = 25, TypeName = "INTEGER")]
     public long RequiredApprovals { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("block_on_rejected_reviews", Order = 26, TypeName = "INTEGER")]
     public long BlockOnRejectedReviews { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("block_on_official_review_requests", Order = 27, TypeName = "INTEGER")]
     public long BlockOnOfficialReviewRequests { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("block_on_codeowner_reviews", Order = 28, TypeName = "INTEGER")]
     public long BlockOnCodeownerReviews { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("block_on_outdated_branch", Order = 29, TypeName = "INTEGER")]
     public long BlockOnOutdatedBranch { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("dismiss_stale_approvals", Order = 30, TypeName = "INTEGER")]
     public long DismissStaleApprovals { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("ignore_stale_approvals", Order = 31, TypeName = "INTEGER")]
     public long IgnoreStaleApprovals { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("require_signed_commits", Order = 32, TypeName = "INTEGER")]
     public long RequireSignedCommits { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("protected_file_patterns", Order = 33, TypeName = "TEXT")]
     public string? ProtectedFilePatterns { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("unprotected_file_patterns", Order = 34, TypeName = "TEXT")]
     public string? UnprotectedFilePatterns { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("block_admin_merge_override", Order = 35, TypeName = "INTEGER")]
     public long BlockAdminMergeOverride { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 36, TypeName = "INTEGER")]

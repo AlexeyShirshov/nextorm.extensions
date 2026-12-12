@@ -20,10 +20,12 @@ public class Action
     public long? RepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("comment_id", Order = 5, TypeName = "INTEGER")]
     public long? CommentId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_deleted", Order = 6, TypeName = "INTEGER")]
     public long IsDeleted { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("ref_name", Order = 7, TypeName = "TEXT")]
     public string? RefName { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_private", Order = 8, TypeName = "INTEGER")]
     public long IsPrivate { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content", Order = 9, TypeName = "TEXT")]

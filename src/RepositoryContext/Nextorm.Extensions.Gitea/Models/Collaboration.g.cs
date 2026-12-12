@@ -14,6 +14,7 @@ public class Collaboration
     public long RepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 2, TypeName = "INTEGER")]
     public long UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("2")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("mode", Order = 3, TypeName = "INTEGER")]
     public long Mode { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 4, TypeName = "INTEGER")]

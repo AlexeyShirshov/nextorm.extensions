@@ -16,10 +16,12 @@ public class SystemPromptVariables
     public string? Value { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("description", Order = 3, TypeName = "TEXT")]
     public string? Description { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'system'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("type", Order = 4, TypeName = "TEXT")]
     public string Type { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("userId", Order = 5, TypeName = "INTEGER")]
     public long? UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updatedAt", Order = 7, TypeName = "DATETIME")]

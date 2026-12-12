@@ -16,12 +16,15 @@ public class WorkspaceChats
     public string Prompt { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("response", Order = 3, TypeName = "TEXT")]
     public string Response { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("true")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("include", Order = 4, TypeName = "BOOLEAN")]
     public bool Include { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 5, TypeName = "INTEGER")]
     public long? UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 7, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("thread_id", Order = 8, TypeName = "INTEGER")]

@@ -10,6 +10,7 @@ public class PackageBlobUpload
     [global::System.ComponentModel.DataAnnotations.Key]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("id", Order = 0, TypeName = "TEXT")]
     public string Id { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("bytes_received", Order = 1, TypeName = "INTEGER")]
     public long BytesReceived { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("hash_state_bytes", Order = 2, TypeName = "BLOB")]

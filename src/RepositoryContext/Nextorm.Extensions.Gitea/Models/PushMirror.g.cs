@@ -16,6 +16,7 @@ public class PushMirror
     public string? RemoteName { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("remote_address", Order = 3, TypeName = "TEXT")]
     public string? RemoteAddress { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("sync_on_commit", Order = 4, TypeName = "INTEGER")]
     public long SyncOnCommit { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("interval", Order = 5, TypeName = "INTEGER")]

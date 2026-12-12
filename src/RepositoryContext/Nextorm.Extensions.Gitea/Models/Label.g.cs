@@ -18,6 +18,7 @@ public class Label
     public string? Name { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("exclusive", Order = 4, TypeName = "INTEGER")]
     public long? Exclusive { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("exclusive_order", Order = 5, TypeName = "INTEGER")]
     public long? ExclusiveOrder { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("description", Order = 6, TypeName = "TEXT")]
@@ -32,6 +33,7 @@ public class Label
     public long? CreatedUnix { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_unix", Order = 11, TypeName = "INTEGER")]
     public long? UpdatedUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("NULL")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("archived_unix", Order = 12, TypeName = "INTEGER")]
     public long? ArchivedUnix { get; set; }
 }

@@ -16,6 +16,7 @@ public class RepoLicense
     public string? CommitId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("license", Order = 3, TypeName = "TEXT")]
     public string License { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'LICENSE'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("license_path", Order = 4, TypeName = "TEXT")]
     public string LicensePath { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 5, TypeName = "INTEGER")]

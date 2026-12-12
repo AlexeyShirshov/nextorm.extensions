@@ -14,16 +14,20 @@ public class Watch
     public long? UserId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("repo_id", Order = 2, TypeName = "INTEGER")]
     public long? RepoId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("mode", Order = 3, TypeName = "INTEGER")]
     public long Mode { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 4, TypeName = "INTEGER")]
     public long? CreatedUnix { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_unix", Order = 5, TypeName = "INTEGER")]
     public long? UpdatedUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("include_pull_requests", Order = 6, TypeName = "INTEGER")]
     public long IncludePullRequests { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("include_issues", Order = 7, TypeName = "INTEGER")]
     public long IncludeIssues { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("include_releases", Order = 8, TypeName = "INTEGER")]
     public long IncludeReleases { get; set; }
 }

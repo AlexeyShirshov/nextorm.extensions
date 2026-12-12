@@ -10,12 +10,15 @@ public class DocumentSyncQueues
     [global::System.ComponentModel.DataAnnotations.Key]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("id", Order = 0, TypeName = "INTEGER")]
     public long Id { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("604800000")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("staleAfterMs", Order = 1, TypeName = "INTEGER")]
     public long StaleAfterMs { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("nextSyncAt", Order = 2, TypeName = "DATETIME")]
     public global::System.DateTime NextSyncAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 3, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastSyncedAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime LastSyncedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("workspaceDocId", Order = 5, TypeName = "INTEGER")]

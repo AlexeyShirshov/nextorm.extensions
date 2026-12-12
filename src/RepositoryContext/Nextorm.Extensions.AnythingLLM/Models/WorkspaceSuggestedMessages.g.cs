@@ -16,8 +16,10 @@ public class WorkspaceSuggestedMessages
     public string Heading { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("message", Order = 3, TypeName = "TEXT")]
     public string Message { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 5, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
 

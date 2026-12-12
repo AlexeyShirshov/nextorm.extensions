@@ -18,14 +18,17 @@ public class Attachment
     public long? IssueId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("release_id", Order = 4, TypeName = "INTEGER")]
     public long? ReleaseId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uploader_id", Order = 5, TypeName = "INTEGER")]
     public long? UploaderId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("comment_id", Order = 6, TypeName = "INTEGER")]
     public long? CommentId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("name", Order = 7, TypeName = "TEXT")]
     public string? Name { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("download_count", Order = 8, TypeName = "INTEGER")]
     public long? DownloadCount { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("size", Order = 9, TypeName = "INTEGER")]
     public long? Size { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 10, TypeName = "INTEGER")]

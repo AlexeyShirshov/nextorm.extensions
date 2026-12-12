@@ -16,22 +16,28 @@ public class Workspaces
     public string Slug { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("vectorTag", Order = 3, TypeName = "TEXT")]
     public string? VectorTag { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("openAiTemp", Order = 5, TypeName = "REAL")]
     public double? OpenAiTemp { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("20")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("openAiHistory", Order = 6, TypeName = "INTEGER")]
     public long OpenAiHistory { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 7, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("openAiPrompt", Order = 8, TypeName = "TEXT")]
     public string? OpenAiPrompt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0.25")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("similarityThreshold", Order = 9, TypeName = "REAL")]
     public double? SimilarityThreshold { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("chatModel", Order = 10, TypeName = "TEXT")]
     public string? ChatModel { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("4")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("topN", Order = 11, TypeName = "INTEGER")]
     public long? TopN { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'chat'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("chatMode", Order = 12, TypeName = "TEXT")]
     public string? ChatMode { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("pfpFilename", Order = 13, TypeName = "TEXT")]
@@ -44,6 +50,7 @@ public class Workspaces
     public string? AgentProvider { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("queryRefusalResponse", Order = 17, TypeName = "TEXT")]
     public string? QueryRefusalResponse { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'default'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("vectorSearchMode", Order = 18, TypeName = "TEXT")]
     public string? VectorSearchMode { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("router_id", Order = 19, TypeName = "INTEGER")]

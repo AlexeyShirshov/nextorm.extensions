@@ -12,6 +12,7 @@ public class PackageVersion
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("package_id", Order = 1, TypeName = "INTEGER")]
     public long PackageId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("creator_id", Order = 2, TypeName = "INTEGER")]
     public long CreatorId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("version", Order = 3, TypeName = "TEXT")]
@@ -20,10 +21,12 @@ public class PackageVersion
     public string LowerVersion { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 5, TypeName = "INTEGER")]
     public long CreatedUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_internal", Order = 6, TypeName = "INTEGER")]
     public long IsInternal { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("metadata_json", Order = 7, TypeName = "TEXT")]
     public string? MetadataJson { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("download_count", Order = 8, TypeName = "INTEGER")]
     public long DownloadCount { get; set; }
 }

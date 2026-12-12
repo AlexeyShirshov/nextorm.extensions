@@ -16,6 +16,7 @@ public class EventLogs
     public string? Metadata { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("userId", Order = 3, TypeName = "INTEGER")]
     public long? UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("occurredAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime OccurredAt { get; set; }
 }

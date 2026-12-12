@@ -10,6 +10,7 @@ public class PackageBlob
     [global::System.ComponentModel.DataAnnotations.Key]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("id", Order = 0, TypeName = "INTEGER")]
     public long Id { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("size", Order = 1, TypeName = "INTEGER")]
     public long Size { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("hash_md5", Order = 2, TypeName = "TEXT")]

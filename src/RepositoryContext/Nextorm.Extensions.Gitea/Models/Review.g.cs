@@ -14,6 +14,7 @@ public class Review
     public long? Type { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("reviewer_id", Order = 2, TypeName = "INTEGER")]
     public long? ReviewerId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("reviewer_team_id", Order = 3, TypeName = "INTEGER")]
     public long ReviewerTeamId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("original_author", Order = 4, TypeName = "TEXT")]
@@ -24,12 +25,15 @@ public class Review
     public long? IssueId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content", Order = 7, TypeName = "TEXT")]
     public string? Content { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("official", Order = 8, TypeName = "INTEGER")]
     public long Official { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("commit_id", Order = 9, TypeName = "TEXT")]
     public string? CommitId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("stale", Order = 10, TypeName = "INTEGER")]
     public long Stale { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("dismissed", Order = 11, TypeName = "INTEGER")]
     public long Dismissed { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 12, TypeName = "INTEGER")]

@@ -12,14 +12,17 @@ public class Invites
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("code", Order = 1, TypeName = "TEXT")]
     public string Code { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'pending'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 2, TypeName = "TEXT")]
     public string Status { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("claimedBy", Order = 3, TypeName = "INTEGER")]
     public long? ClaimedBy { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdBy", Order = 5, TypeName = "INTEGER")]
     public long CreatedBy { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("workspaceIds", Order = 7, TypeName = "TEXT")]

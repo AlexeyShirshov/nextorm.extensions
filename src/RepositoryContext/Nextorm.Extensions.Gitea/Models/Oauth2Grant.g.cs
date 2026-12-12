@@ -14,6 +14,7 @@ public class Oauth2Grant
     public long? UserId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("application_id", Order = 2, TypeName = "INTEGER")]
     public long? ApplicationId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("counter", Order = 3, TypeName = "INTEGER")]
     public long Counter { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("scope", Order = 4, TypeName = "TEXT")]

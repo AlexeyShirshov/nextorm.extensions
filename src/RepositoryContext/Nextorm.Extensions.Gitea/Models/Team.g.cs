@@ -24,10 +24,13 @@ public class Team
     public long? NumRepos { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_members", Order = 7, TypeName = "INTEGER")]
     public long? NumMembers { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("includes_all_repositories", Order = 8, TypeName = "INTEGER")]
     public long IncludesAllRepositories { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("can_create_org_repo", Order = 9, TypeName = "INTEGER")]
     public long CanCreateOrgRepo { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("2")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("visibility", Order = 10, TypeName = "INTEGER")]
     public long Visibility { get; set; }
 }

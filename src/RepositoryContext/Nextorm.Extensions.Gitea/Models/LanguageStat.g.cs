@@ -18,6 +18,7 @@ public class LanguageStat
     public long? IsPrimary { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("language", Order = 4, TypeName = "TEXT")]
     public string Language { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("size", Order = 5, TypeName = "INTEGER")]
     public long Size { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 6, TypeName = "INTEGER")]

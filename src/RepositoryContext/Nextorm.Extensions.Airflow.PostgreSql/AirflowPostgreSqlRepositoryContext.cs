@@ -6,7 +6,19 @@ namespace Nextorm.Extensions.Airflow.PostgreSql;
 public class AirflowPostgreSqlRepositoryContext(global::NextORM.Core.IDataContext dataContext)
     : global::NextORM.Core.Repositories.RepositoryContext(dataContext)
 {
+    public global::NextORM.Core.IRepository<AbGroup> AbGroup => Repository<AbGroup>();
+    public global::NextORM.Core.IRepository<AbGroupRole> AbGroupRole => Repository<AbGroupRole>();
+    public global::NextORM.Core.IRepository<AbPermission> AbPermission => Repository<AbPermission>();
+    public global::NextORM.Core.IRepository<AbPermissionView> AbPermissionView => Repository<AbPermissionView>();
+    public global::NextORM.Core.IRepository<AbPermissionViewRole> AbPermissionViewRole => Repository<AbPermissionViewRole>();
+    public global::NextORM.Core.IRepository<AbRegisterUser> AbRegisterUser => Repository<AbRegisterUser>();
+    public global::NextORM.Core.IRepository<AbRole> AbRole => Repository<AbRole>();
+    public global::NextORM.Core.IRepository<AbUser> AbUser => Repository<AbUser>();
+    public global::NextORM.Core.IRepository<AbUserGroup> AbUserGroup => Repository<AbUserGroup>();
+    public global::NextORM.Core.IRepository<AbUserRole> AbUserRole => Repository<AbUserRole>();
+    public global::NextORM.Core.IRepository<AbViewMenu> AbViewMenu => Repository<AbViewMenu>();
     public global::NextORM.Core.IRepository<AlembicVersion> AlembicVersion => Repository<AlembicVersion>();
+    public global::NextORM.Core.IRepository<AlembicVersionFab> AlembicVersionFab => Repository<AlembicVersionFab>();
     public global::NextORM.Core.IRepository<Asset> Asset => Repository<Asset>();
     public global::NextORM.Core.IRepository<AssetActive> AssetActive => Repository<AssetActive>();
     public global::NextORM.Core.IRepository<AssetAlias> AssetAlias => Repository<AssetAlias>();
@@ -54,6 +66,7 @@ public class AirflowPostgreSqlRepositoryContext(global::NextORM.Core.IDataContex
     public global::NextORM.Core.IRepository<RtifV1> RtifV1 => Repository<RtifV1>();
     public global::NextORM.Core.IRepository<RtifV2> RtifV2 => Repository<RtifV2>();
     public global::NextORM.Core.IRepository<SerializedDag> SerializedDag => Repository<SerializedDag>();
+    public global::NextORM.Core.IRepository<Session> Session => Repository<Session>();
     public global::NextORM.Core.IRepository<SlotPool> SlotPool => Repository<SlotPool>();
     public global::NextORM.Core.IRepository<TaskInletAssetReference> TaskInletAssetReference => Repository<TaskInletAssetReference>();
     public global::NextORM.Core.IRepository<TaskInstance> TaskInstance => Repository<TaskInstance>();

@@ -16,12 +16,14 @@ public class DeployKey
     public long? RepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("name", Order = 3, TypeName = "TEXT")]
     public string? Name { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("key_type", Order = 4, TypeName = "INTEGER")]
     public long KeyType { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("fingerprint", Order = 5, TypeName = "TEXT")]
     public string? Fingerprint { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("token_hash", Order = 6, TypeName = "TEXT")]
     public string? TokenHash { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("mode", Order = 7, TypeName = "INTEGER")]
     public long Mode { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 8, TypeName = "INTEGER")]

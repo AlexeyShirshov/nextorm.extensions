@@ -32,14 +32,18 @@ public class Release
     public long? NumCommits { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("note", Order = 11, TypeName = "TEXT")]
     public string? Note { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_draft", Order = 12, TypeName = "INTEGER")]
     public long IsDraft { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_prerelease", Order = 13, TypeName = "INTEGER")]
     public long IsPrerelease { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_tag", Order = 14, TypeName = "INTEGER")]
     public long IsTag { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 15, TypeName = "INTEGER")]
     public long? CreatedUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("published_unix", Order = 16, TypeName = "INTEGER")]
     public long PublishedUnix { get; set; }
 }

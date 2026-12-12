@@ -12,10 +12,12 @@ public class ModelRouterRules
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("router_id", Order = 1, TypeName = "INTEGER")]
     public long RouterId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("true")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enabled", Order = 2, TypeName = "BOOLEAN")]
     public bool Enabled { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("priority", Order = 3, TypeName = "INTEGER")]
     public long Priority { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'calculated'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("type", Order = 4, TypeName = "TEXT")]
     public string Type { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("title", Order = 5, TypeName = "TEXT")]
@@ -32,8 +34,10 @@ public class ModelRouterRules
     public string RouteModel { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_by", Order = 11, TypeName = "INTEGER")]
     public long? CreatedBy { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 12, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 13, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
 

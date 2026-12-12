@@ -14,6 +14,7 @@ public class UserOpenId
     public long Uid { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uri", Order = 2, TypeName = "TEXT")]
     public string Uri { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("show", Order = 3, TypeName = "INTEGER")]
     public long? Show { get; set; }
 }

@@ -16,6 +16,7 @@ public class PromptHistory
     public string Prompt { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("modifiedBy", Order = 3, TypeName = "INTEGER")]
     public long? ModifiedBy { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("modifiedAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime ModifiedAt { get; set; }
 

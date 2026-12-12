@@ -28,6 +28,7 @@ public class Project
     public long TimeUpdated { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("time_initialized", Order = 9, TypeName = "INTEGER")]
     public long? TimeInitialized { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("time_active", Order = 10, TypeName = "INTEGER")]
     public long TimeActive { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("time_archived", Order = 11, TypeName = "INTEGER")]

@@ -16,12 +16,15 @@ public class SlashCommandPresets
     public string Prompt { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("description", Order = 3, TypeName = "TEXT")]
     public string Description { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uid", Order = 4, TypeName = "INTEGER")]
     public long Uid { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("userId", Order = 5, TypeName = "INTEGER")]
     public long? UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 7, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
 

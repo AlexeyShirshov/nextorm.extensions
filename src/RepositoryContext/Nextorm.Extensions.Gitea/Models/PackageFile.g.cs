@@ -20,6 +20,7 @@ public class PackageFile
     public string LowerName { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("composite_key", Order = 5, TypeName = "TEXT")]
     public string? CompositeKey { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_lead", Order = 6, TypeName = "INTEGER")]
     public long IsLead { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 7, TypeName = "INTEGER")]

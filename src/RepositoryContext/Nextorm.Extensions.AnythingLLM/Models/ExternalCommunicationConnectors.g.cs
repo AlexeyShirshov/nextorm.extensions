@@ -12,12 +12,16 @@ public class ExternalCommunicationConnectors
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("type", Order = 1, TypeName = "TEXT")]
     public string Type { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'{}'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("config", Order = 2, TypeName = "TEXT")]
     public string Config { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("active", Order = 3, TypeName = "BOOLEAN")]
     public bool Active { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 5, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
 }

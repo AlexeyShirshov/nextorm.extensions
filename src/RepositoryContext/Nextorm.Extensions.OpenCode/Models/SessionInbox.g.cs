@@ -18,6 +18,7 @@ public class SessionInbox
     public string Payload { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("delivery", Order = 4, TypeName = "TEXT")]
     public string Delivery { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("wake_on_restart", Order = 5, TypeName = "INTEGER")]
     public long WakeOnRestart { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enqueued_seq", Order = 6, TypeName = "INTEGER")]

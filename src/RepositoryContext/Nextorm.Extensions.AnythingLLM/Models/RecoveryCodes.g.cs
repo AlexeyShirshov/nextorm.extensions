@@ -14,6 +14,7 @@ public class RecoveryCodes
     public long UserId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("code_hash", Order = 2, TypeName = "TEXT")]
     public string CodeHash { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 3, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
 

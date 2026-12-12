@@ -18,6 +18,7 @@ public class TrackedTime
     public long? CreatedUnix { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("time", Order = 4, TypeName = "INTEGER")]
     public long Time { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("deleted", Order = 5, TypeName = "INTEGER")]
     public long Deleted { get; set; }
 }

@@ -18,6 +18,7 @@ public class RepoTransfer
     public long? RepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("team_i_ds", Order = 4, TypeName = "TEXT")]
     public string? TeamIDs { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("recipient_access_granted", Order = 5, TypeName = "INTEGER")]
     public long RecipientAccessGranted { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 6, TypeName = "INTEGER")]

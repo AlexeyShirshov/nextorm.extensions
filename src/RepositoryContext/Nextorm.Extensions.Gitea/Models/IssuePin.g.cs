@@ -16,6 +16,7 @@ public class IssuePin
     public long IssueId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_pull", Order = 3, TypeName = "INTEGER")]
     public long IsPull { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("pin_order", Order = 4, TypeName = "INTEGER")]
     public long? PinOrder { get; set; }
 }

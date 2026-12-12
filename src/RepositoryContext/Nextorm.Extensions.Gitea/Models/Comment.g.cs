@@ -36,6 +36,7 @@ public class Comment
     public long? AssigneeId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("removed_assignee", Order = 13, TypeName = "INTEGER")]
     public long? RemovedAssignee { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("assignee_team_id", Order = 14, TypeName = "INTEGER")]
     public long AssigneeTeamId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("resolve_doer_id", Order = 15, TypeName = "INTEGER")]
@@ -58,6 +59,7 @@ public class Comment
     public string? TreePath { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content", Order = 24, TypeName = "TEXT")]
     public string? Content { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content_version", Order = 25, TypeName = "INTEGER")]
     public long ContentVersion { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("patch", Order = 26, TypeName = "TEXT")]

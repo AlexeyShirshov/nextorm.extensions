@@ -12,6 +12,7 @@ public class ActionArtifact
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("run_id", Order = 1, TypeName = "INTEGER")]
     public long? RunId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("run_attempt_id", Order = 2, TypeName = "INTEGER")]
     public long RunAttemptId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("runner_id", Order = 3, TypeName = "INTEGER")]

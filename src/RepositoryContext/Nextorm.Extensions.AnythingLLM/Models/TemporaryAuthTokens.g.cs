@@ -16,6 +16,7 @@ public class TemporaryAuthTokens
     public long UserId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("expiresAt", Order = 3, TypeName = "DATETIME")]
     public global::System.DateTime ExpiresAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
 

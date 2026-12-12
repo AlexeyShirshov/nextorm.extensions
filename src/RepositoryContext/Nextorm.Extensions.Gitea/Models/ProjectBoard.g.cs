@@ -12,8 +12,10 @@ public class ProjectBoard
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("title", Order = 1, TypeName = "TEXT")]
     public string? Title { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("default", Order = 2, TypeName = "INTEGER")]
     public long Default { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("sorting", Order = 3, TypeName = "INTEGER")]
     public long Sorting { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("color", Order = 4, TypeName = "TEXT")]

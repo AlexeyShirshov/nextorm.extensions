@@ -18,8 +18,10 @@ public class ActionRunAttempt
     public long? Attempt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("trigger_user_id", Order = 4, TypeName = "INTEGER")]
     public long? TriggerUserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("concurrency_group", Order = 5, TypeName = "TEXT")]
     public string ConcurrencyGroup { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("FALSE")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("concurrency_cancel", Order = 6, TypeName = "INTEGER")]
     public long ConcurrencyCancel { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 7, TypeName = "INTEGER")]

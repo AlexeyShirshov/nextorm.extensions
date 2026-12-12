@@ -18,6 +18,7 @@ public class Webhook
     public long? IsSystemWebhook { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("url", Order = 4, TypeName = "TEXT")]
     public string? Url { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("name", Order = 5, TypeName = "TEXT")]
     public string Name { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("http_method", Order = 6, TypeName = "TEXT")]

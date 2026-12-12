@@ -18,6 +18,7 @@ public class EmailAddress
     public string LowerEmail { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_activated", Order = 4, TypeName = "INTEGER")]
     public long? IsActivated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_primary", Order = 5, TypeName = "INTEGER")]
     public long IsPrimary { get; set; }
 }

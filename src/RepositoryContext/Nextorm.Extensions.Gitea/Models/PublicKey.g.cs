@@ -18,16 +18,20 @@ public class PublicKey
     public string Fingerprint { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content", Order = 4, TypeName = "TEXT")]
     public string Content { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("2")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("mode", Order = 5, TypeName = "INTEGER")]
     public long Mode { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("type", Order = 6, TypeName = "INTEGER")]
     public long Type { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("login_source_id", Order = 7, TypeName = "INTEGER")]
     public long LoginSourceId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 8, TypeName = "INTEGER")]
     public long? CreatedUnix { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_unix", Order = 9, TypeName = "INTEGER")]
     public long? UpdatedUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("verified", Order = 10, TypeName = "INTEGER")]
     public long Verified { get; set; }
 }

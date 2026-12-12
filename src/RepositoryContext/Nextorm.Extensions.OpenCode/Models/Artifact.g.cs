@@ -28,6 +28,7 @@ public class Artifact
     public string? Visibility { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("destination", Order = 9, TypeName = "TEXT")]
     public string? Destination { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'{\u0022spa\u0022:false,\u0022bindings\u0022:[],\u0022crons\u0022:[]}'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("manifest", Order = 10, TypeName = "TEXT")]
     public string Manifest { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("receipt", Order = 11, TypeName = "TEXT")]

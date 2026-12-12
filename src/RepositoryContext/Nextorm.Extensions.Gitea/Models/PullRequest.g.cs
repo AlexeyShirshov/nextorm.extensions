@@ -36,6 +36,7 @@ public class PullRequest
     public string? BaseBranch { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("merge_base", Order = 13, TypeName = "TEXT")]
     public string? MergeBase { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("allow_maintainer_edit", Order = 14, TypeName = "INTEGER")]
     public long AllowMaintainerEdit { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("has_merged", Order = 15, TypeName = "INTEGER")]
@@ -46,6 +47,7 @@ public class PullRequest
     public long? MergerId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("merged_unix", Order = 18, TypeName = "INTEGER")]
     public long? MergedUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("flow", Order = 19, TypeName = "INTEGER")]
     public long Flow { get; set; }
 }

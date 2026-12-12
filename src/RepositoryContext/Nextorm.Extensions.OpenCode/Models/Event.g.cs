@@ -14,6 +14,7 @@ public class Event
     public string AggregateId { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("seq", Order = 2, TypeName = "INTEGER")]
     public long Seq { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created", Order = 3, TypeName = "INTEGER")]
     public long Created { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("type", Order = 4, TypeName = "TEXT")]

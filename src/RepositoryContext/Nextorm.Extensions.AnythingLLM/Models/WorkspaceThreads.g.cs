@@ -18,8 +18,10 @@ public class WorkspaceThreads
     public long WorkspaceId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 4, TypeName = "INTEGER")]
     public long? UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 5, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
 

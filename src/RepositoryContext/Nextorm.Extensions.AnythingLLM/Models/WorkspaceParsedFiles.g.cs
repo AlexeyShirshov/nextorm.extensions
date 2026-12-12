@@ -20,8 +20,10 @@ public class WorkspaceParsedFiles
     public long? ThreadId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("metadata", Order = 5, TypeName = "TEXT")]
     public string? Metadata { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("tokenCountEstimate", Order = 6, TypeName = "INTEGER")]
     public long? TokenCountEstimate { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 7, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
 

@@ -14,6 +14,7 @@ public class Mirror
     public long? RepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("interval", Order = 2, TypeName = "INTEGER")]
     public long? Interval { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("enable_prune", Order = 3, TypeName = "INTEGER")]
     public long EnablePrune { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_unix", Order = 4, TypeName = "INTEGER")]
@@ -22,6 +23,7 @@ public class Mirror
     public long? NextUpdateUnix { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("last_sync_unix", Order = 6, TypeName = "INTEGER")]
     public long? LastSyncUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lfs_enabled", Order = 7, TypeName = "INTEGER")]
     public long LfsEnabled { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lfs_endpoint", Order = 8, TypeName = "TEXT")]

@@ -14,6 +14,7 @@ public class RepoIndexerStatus
     public long? RepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("commit_sha", Order = 2, TypeName = "TEXT")]
     public string? CommitSha { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("indexer_type", Order = 3, TypeName = "INTEGER")]
     public long IndexerType { get; set; }
 }

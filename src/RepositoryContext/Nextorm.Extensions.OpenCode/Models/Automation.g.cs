@@ -24,14 +24,17 @@ public class Automation
     public string Tz { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("action", Order = 7, TypeName = "TEXT")]
     public string Action { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'active'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 8, TypeName = "TEXT")]
     public string Status { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("next_due_at", Order = 9, TypeName = "INTEGER")]
     public long? NextDueAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("expires_at", Order = 10, TypeName = "INTEGER")]
     public long? ExpiresAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("run_count", Order = 11, TypeName = "INTEGER")]
     public long RunCount { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("failures", Order = 12, TypeName = "INTEGER")]
     public long Failures { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("last_run_at", Order = 13, TypeName = "INTEGER")]

@@ -26,6 +26,7 @@ public class GpgKey
     public long? AddedUnix { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("emails", Order = 8, TypeName = "TEXT")]
     public string? Emails { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("verified", Order = 9, TypeName = "INTEGER")]
     public long Verified { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("can_sign", Order = 10, TypeName = "INTEGER")]

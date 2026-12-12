@@ -18,8 +18,10 @@ public class RepoUnit
     public string? Config { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_unix", Order = 4, TypeName = "INTEGER")]
     public long? CreatedUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("anonymous_access_mode", Order = 5, TypeName = "INTEGER")]
     public long AnonymousAccessMode { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("everyone_access_mode", Order = 6, TypeName = "INTEGER")]
     public long EveryoneAccessMode { get; set; }
 }

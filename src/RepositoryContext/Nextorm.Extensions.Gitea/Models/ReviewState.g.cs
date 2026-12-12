@@ -12,6 +12,7 @@ public class ReviewState
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 1, TypeName = "INTEGER")]
     public long UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("pull_id", Order = 2, TypeName = "INTEGER")]
     public long PullId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("commit_sha", Order = 3, TypeName = "TEXT")]

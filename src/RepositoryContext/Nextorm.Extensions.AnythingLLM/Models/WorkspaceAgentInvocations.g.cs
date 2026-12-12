@@ -14,6 +14,7 @@ public class WorkspaceAgentInvocations
     public string Uuid { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("prompt", Order = 2, TypeName = "TEXT")]
     public string Prompt { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("closed", Order = 3, TypeName = "BOOLEAN")]
     public bool Closed { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 4, TypeName = "INTEGER")]
@@ -22,8 +23,10 @@ public class WorkspaceAgentInvocations
     public long? ThreadId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("workspace_id", Order = 6, TypeName = "INTEGER")]
     public long WorkspaceId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 7, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 8, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
 

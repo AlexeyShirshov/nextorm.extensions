@@ -14,6 +14,7 @@ public class ActionRunJobSummary
     public long? RepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("run_id", Order = 2, TypeName = "INTEGER")]
     public long? RunId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("run_attempt_id", Order = 3, TypeName = "INTEGER")]
     public long RunAttemptId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("job_id", Order = 4, TypeName = "INTEGER")]
@@ -22,8 +23,10 @@ public class ActionRunJobSummary
     public long? StepIndex { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content", Order = 6, TypeName = "TEXT")]
     public string? Content { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'text/markdown'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content_type", Order = 7, TypeName = "TEXT")]
     public string ContentType { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content_size", Order = 8, TypeName = "INTEGER")]
     public long ContentSize { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created", Order = 9, TypeName = "INTEGER")]

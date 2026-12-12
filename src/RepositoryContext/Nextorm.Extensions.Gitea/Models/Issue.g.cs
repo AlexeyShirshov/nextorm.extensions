@@ -24,6 +24,7 @@ public class Issue
     public string? Name { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content", Order = 7, TypeName = "TEXT")]
     public string? Content { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content_version", Order = 8, TypeName = "INTEGER")]
     public long ContentVersion { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("milestone_id", Order = 9, TypeName = "INTEGER")]
@@ -46,8 +47,10 @@ public class Issue
     public long? UpdatedUnix { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("closed_unix", Order = 18, TypeName = "INTEGER")]
     public long? ClosedUnix { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_locked", Order = 19, TypeName = "INTEGER")]
     public long IsLocked { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("time_estimate", Order = 20, TypeName = "INTEGER")]
     public long TimeEstimate { get; set; }
 }

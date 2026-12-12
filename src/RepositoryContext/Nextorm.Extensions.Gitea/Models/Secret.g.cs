@@ -12,6 +12,7 @@ public class Secret
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("owner_id", Order = 1, TypeName = "INTEGER")]
     public long OwnerId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("repo_id", Order = 2, TypeName = "INTEGER")]
     public long RepoId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("name", Order = 3, TypeName = "TEXT")]

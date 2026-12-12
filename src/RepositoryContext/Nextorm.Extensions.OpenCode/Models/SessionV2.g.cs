@@ -42,16 +42,22 @@ public class SessionV2
     public string? SummaryDiffs { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("metadata", Order = 16, TypeName = "TEXT")]
     public string? Metadata { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("cost", Order = 17, TypeName = "REAL")]
     public double Cost { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("tokens_input", Order = 18, TypeName = "INTEGER")]
     public long TokensInput { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("tokens_output", Order = 19, TypeName = "INTEGER")]
     public long TokensOutput { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("tokens_reasoning", Order = 20, TypeName = "INTEGER")]
     public long TokensReasoning { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("tokens_cache_read", Order = 21, TypeName = "INTEGER")]
     public long TokensCacheRead { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("tokens_cache_write", Order = 22, TypeName = "INTEGER")]
     public long TokensCacheWrite { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("revert", Order = 23, TypeName = "TEXT")]
@@ -80,6 +86,7 @@ public class SessionV2
     public long? TimeArchived { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("time_suspended", Order = 35, TypeName = "INTEGER")]
     public long? TimeSuspended { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("resume_attempts", Order = 36, TypeName = "INTEGER")]
     public long ResumeAttempts { get; set; }
 

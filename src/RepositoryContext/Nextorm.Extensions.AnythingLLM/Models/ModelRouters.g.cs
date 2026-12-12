@@ -18,12 +18,15 @@ public class ModelRouters
     public string FallbackProvider { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("fallback_model", Order = 4, TypeName = "TEXT")]
     public string FallbackModel { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("30")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("cooldown_seconds", Order = 5, TypeName = "INTEGER")]
     public long CooldownSeconds { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_by", Order = 6, TypeName = "INTEGER")]
     public long? CreatedBy { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 7, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 8, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
 }

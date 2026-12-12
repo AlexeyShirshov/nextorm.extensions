@@ -14,14 +14,17 @@ public class Memories
     public long? UserId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("workspace_id", Order = 2, TypeName = "INTEGER")]
     public long? WorkspaceId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'workspace'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("scope", Order = 3, TypeName = "TEXT")]
     public string Scope { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("content", Order = 4, TypeName = "TEXT")]
     public string Content { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("last_used_at", Order = 5, TypeName = "DATETIME")]
     public global::System.DateTime? LastUsedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_at", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_at", Order = 7, TypeName = "DATETIME")]
     public global::System.DateTime UpdatedAt { get; set; }
 

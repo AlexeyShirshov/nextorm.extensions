@@ -14,10 +14,13 @@ public class Roles
     public string Name { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("label", Order = 2, TypeName = "TEXT")]
     public string Label { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'[]'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("permissions", Order = 3, TypeName = "TEXT")]
     public string Permissions { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 5, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
 }

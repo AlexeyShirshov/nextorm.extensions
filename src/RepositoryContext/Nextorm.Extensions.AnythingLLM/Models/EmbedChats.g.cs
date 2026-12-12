@@ -16,6 +16,7 @@ public class EmbedChats
     public string Response { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("session_id", Order = 3, TypeName = "TEXT")]
     public string SessionId { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("true")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("include", Order = 4, TypeName = "BOOLEAN")]
     public bool Include { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("connection_information", Order = 5, TypeName = "TEXT")]
@@ -24,6 +25,7 @@ public class EmbedChats
     public long EmbedId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("usersId", Order = 7, TypeName = "INTEGER")]
     public long? UsersId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 8, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("feedbackScore", Order = 9, TypeName = "BOOLEAN")]

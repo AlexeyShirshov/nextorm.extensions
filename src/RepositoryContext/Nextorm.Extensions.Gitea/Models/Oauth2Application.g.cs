@@ -18,8 +18,10 @@ public class Oauth2Application
     public string? ClientId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("client_secret", Order = 4, TypeName = "TEXT")]
     public string? ClientSecret { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("TRUE")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("confidential_client", Order = 5, TypeName = "INTEGER")]
     public long ConfidentialClient { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("FALSE")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("skip_secondary_authorization", Order = 6, TypeName = "INTEGER")]
     public long SkipSecondaryAuthorization { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("redirect_uris", Order = 7, TypeName = "TEXT")]

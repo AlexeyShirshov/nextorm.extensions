@@ -15,6 +15,7 @@ public class InstructionEntry
     public string Key { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("value", Order = 2, TypeName = "TEXT")]
     public string? Value { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("removed", Order = 3, TypeName = "INTEGER")]
     public long Removed { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("time_created", Order = 4, TypeName = "INTEGER")]

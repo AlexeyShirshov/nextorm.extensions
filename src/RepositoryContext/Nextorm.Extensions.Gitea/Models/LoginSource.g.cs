@@ -14,10 +14,13 @@ public class LoginSource
     public long? Type { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("name", Order = 2, TypeName = "TEXT")]
     public string? Name { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_active", Order = 3, TypeName = "INTEGER")]
     public long IsActive { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_sync_enabled", Order = 4, TypeName = "INTEGER")]
     public long IsSyncEnabled { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("two_factor_policy", Order = 5, TypeName = "TEXT")]
     public string TwoFactorPolicy { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("cfg", Order = 6, TypeName = "TEXT")]

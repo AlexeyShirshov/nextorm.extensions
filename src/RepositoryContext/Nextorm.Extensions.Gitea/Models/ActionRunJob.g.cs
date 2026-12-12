@@ -34,6 +34,7 @@ public class ActionRunJob
     public string? RunsOn { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("task_id", Order = 12, TypeName = "INTEGER")]
     public long? TaskId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("source_task_id", Order = 13, TypeName = "INTEGER")]
     public long SourceTaskId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 14, TypeName = "INTEGER")]
@@ -42,30 +43,41 @@ public class ActionRunJob
     public string? RawConcurrency { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_concurrency_evaluated", Order = 16, TypeName = "INTEGER")]
     public long? IsConcurrencyEvaluated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("concurrency_group", Order = 17, TypeName = "TEXT")]
     public string ConcurrencyGroup { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("FALSE")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("concurrency_cancel", Order = 18, TypeName = "INTEGER")]
     public long ConcurrencyCancel { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("token_permissions", Order = 19, TypeName = "TEXT")]
     public string? TokenPermissions { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("max_parallel", Order = 20, TypeName = "INTEGER")]
     public long MaxParallel { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("FALSE")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_matrix_deferred", Order = 21, TypeName = "INTEGER")]
     public long IsMatrixDeferred { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("deferred_matrix_payload", Order = 22, TypeName = "BLOB")]
     public byte[]? DeferredMatrixPayload { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("run_attempt_id", Order = 23, TypeName = "INTEGER")]
     public long RunAttemptId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("attempt_job_id", Order = 24, TypeName = "INTEGER")]
     public long AttemptJobId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("workflow_source_repo_id", Order = 25, TypeName = "INTEGER")]
     public long WorkflowSourceRepoId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("workflow_source_commit_sha", Order = 26, TypeName = "TEXT")]
     public string WorkflowSourceCommitSha { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("FALSE")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_reusable_caller", Order = 27, TypeName = "INTEGER")]
     public long IsReusableCaller { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("FALSE")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_expanded", Order = 28, TypeName = "INTEGER")]
     public long IsExpanded { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("call_uses", Order = 29, TypeName = "TEXT")]
     public string CallUses { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("reusable_workflow_content", Order = 30, TypeName = "BLOB")]
@@ -74,8 +86,10 @@ public class ActionRunJob
     public string? CallSecrets { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("call_payload", Order = 32, TypeName = "TEXT")]
     public string? CallPayload { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("parent_job_id", Order = 33, TypeName = "INTEGER")]
     public long ParentJobId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("FALSE")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("continue_on_error", Order = 34, TypeName = "INTEGER")]
     public long ContinueOnError { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("started", Order = 35, TypeName = "INTEGER")]

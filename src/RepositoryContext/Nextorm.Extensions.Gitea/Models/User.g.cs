@@ -20,16 +20,20 @@ public class User
     public string Email { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("keep_email_private", Order = 5, TypeName = "INTEGER")]
     public long? KeepEmailPrivate { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'enabled'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("email_notifications_preference", Order = 6, TypeName = "TEXT")]
     public string EmailNotificationsPreference { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("passwd", Order = 7, TypeName = "TEXT")]
     public string Passwd { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'argon2'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("passwd_hash_algo", Order = 8, TypeName = "TEXT")]
     public string PasswdHashAlgo { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("must_change_password", Order = 9, TypeName = "INTEGER")]
     public long MustChangePassword { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("login_type", Order = 10, TypeName = "INTEGER")]
     public long? LoginType { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("login_source", Order = 11, TypeName = "INTEGER")]
     public long LoginSource { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("login_name", Order = 12, TypeName = "TEXT")]
@@ -56,20 +60,24 @@ public class User
     public long? LastLoginUnix { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("last_repo_visibility", Order = 23, TypeName = "INTEGER")]
     public long? LastRepoVisibility { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("-1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("max_repo_creation", Order = 24, TypeName = "INTEGER")]
     public long MaxRepoCreation { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_active", Order = 25, TypeName = "INTEGER")]
     public long? IsActive { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_admin", Order = 26, TypeName = "INTEGER")]
     public long? IsAdmin { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_restricted", Order = 27, TypeName = "INTEGER")]
     public long IsRestricted { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("allow_git_hook", Order = 28, TypeName = "INTEGER")]
     public long? AllowGitHook { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("allow_import_local", Order = 29, TypeName = "INTEGER")]
     public long? AllowImportLocal { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("allow_create_organization", Order = 30, TypeName = "INTEGER")]
     public long? AllowCreateOrganization { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("prohibit_login", Order = 31, TypeName = "INTEGER")]
     public long ProhibitLogin { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("avatar", Order = 32, TypeName = "TEXT")]
@@ -80,6 +88,7 @@ public class User
     public long? UseCustomAvatar { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_followers", Order = 35, TypeName = "INTEGER")]
     public long? NumFollowers { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_following", Order = 36, TypeName = "INTEGER")]
     public long NumFollowing { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_stars", Order = 37, TypeName = "INTEGER")]
@@ -90,14 +99,19 @@ public class User
     public long? NumTeams { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("num_members", Order = 40, TypeName = "INTEGER")]
     public long? NumMembers { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("visibility", Order = 41, TypeName = "INTEGER")]
     public long Visibility { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("repo_admin_change_team_access", Order = 42, TypeName = "INTEGER")]
     public long RepoAdminChangeTeamAccess { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("diff_view_style", Order = 43, TypeName = "TEXT")]
     public string DiffViewStyle { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("theme", Order = 44, TypeName = "TEXT")]
     public string Theme { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("keep_activity_private", Order = 45, TypeName = "INTEGER")]
     public long KeepActivityPrivate { get; set; }
 }

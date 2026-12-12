@@ -20,12 +20,16 @@ public class WorkspaceDocuments
     public long WorkspaceId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("metadata", Order = 5, TypeName = "TEXT")]
     public string? Metadata { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 7, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("pinned", Order = 8, TypeName = "BOOLEAN")]
     public bool? Pinned { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("watched", Order = 9, TypeName = "BOOLEAN")]
     public bool? Watched { get; set; }
 

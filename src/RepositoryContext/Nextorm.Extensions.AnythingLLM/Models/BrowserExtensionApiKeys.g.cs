@@ -14,6 +14,7 @@ public class BrowserExtensionApiKeys
     public string Key { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 2, TypeName = "INTEGER")]
     public long? UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 3, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 4, TypeName = "DATETIME")]

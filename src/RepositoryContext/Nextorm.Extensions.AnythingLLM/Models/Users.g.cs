@@ -14,20 +14,26 @@ public class Users
     public string? Username { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("password", Order = 2, TypeName = "TEXT")]
     public string Password { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'default'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("role", Order = 3, TypeName = "TEXT")]
     public string Role { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("suspended", Order = 4, TypeName = "INTEGER")]
     public long Suspended { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("createdAt", Order = 5, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lastUpdatedAt", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime LastUpdatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("pfpFilename", Order = 7, TypeName = "TEXT")]
     public string? PfpFilename { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("false")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("seen_recovery_codes", Order = 8, TypeName = "BOOLEAN")]
     public bool? SeenRecoveryCodes { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("dailyMessageLimit", Order = 9, TypeName = "INTEGER")]
     public long? DailyMessageLimit { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("bio", Order = 10, TypeName = "TEXT")]
     public string? Bio { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("web_push_subscription_config", Order = 11, TypeName = "TEXT")]
