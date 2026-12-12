@@ -61,6 +61,25 @@ try
         File.ReadAllText(unrelated) != unrelatedSource)
         throw new InvalidOperationException("Expected only stale models owned by this context to be removed.");
 
+    command.CommandText = "CREATE TABLE scaffold_defaults(with_default INTEGER DEFAULT 7, explicit_null INTEGER DEFAULT NULL, plain INTEGER);";
+    command.ExecuteNonQuery();
+    SqliteSchemaGenerator.Generate(database, output);
+    var defaultsSource = File.ReadAllText(output);
+    var defaultCount = defaultsSource.Split("ColumnDefaultAttribute", StringSplitOptions.None).Length - 1;
+    var sevenIndex = defaultsSource.IndexOf("[global::NextORM.Core.ColumnDefaultAttribute(\"7\")]", StringComparison.Ordinal);
+    var nullIndex = defaultsSource.IndexOf("[global::NextORM.Core.ColumnDefaultAttribute(\"NULL\")]", StringComparison.Ordinal);
+    var plainIndex = defaultsSource.IndexOf("Column(\"plain\"", StringComparison.Ordinal);
+    var sevenOk = sevenIndex >= 0 && defaultsSource[sevenIndex..defaultsSource.IndexOf("WithDefault", sevenIndex)].Contains("Column(\"with_default\"", StringComparison.Ordinal);
+    var nullOk = nullIndex >= 0 && defaultsSource[nullIndex..defaultsSource.IndexOf("ExplicitNull", nullIndex)].Contains("Column(\"explicit_null\"", StringComparison.Ordinal);
+    var plainSegment = plainIndex < 0 ? "" : defaultsSource[plainIndex..defaultsSource.IndexOf("Plain", plainIndex, StringComparison.Ordinal)];
+    if (!sevenOk || !nullOk || defaultCount != 2 || plainSegment.Contains("ColumnDefault", StringComparison.Ordinal))
+        throw new InvalidOperationException("Expected DEFAULT 7 and explicit DEFAULT NULL propagated, and no default member for the column without one.");
+    var defaultsMetadata = new global::NextORM.Core.EntityMetadataBuilder<ScaffoldDefaultsProbe>().AutoBuild();
+    var defaultsByProperty = defaultsMetadata.Properties.ToDictionary(p => p.PropertyInfo.Name, p => p.DefaultExpression);
+    if (defaultsByProperty["WithDefault"] != "7" || defaultsByProperty["ExplicitNull"] != "NULL" || defaultsByProperty["Plain"] is not null)
+        throw new InvalidOperationException("Expected IPropertyMetadata.DefaultExpression \"7\"/\"NULL\"/absent for the released ColumnDefaultAttribute.");
+    Console.WriteLine("Completed case: declared DEFAULT 7 and explicit DEFAULT NULL propagated; undeclared column carries no default member.");
+
     command.CommandText = "CREATE TABLE unknown_schema(ambiguous GEOMETRY);";
     command.ExecuteNonQuery();
     var previous = File.ReadAllBytes(output);
@@ -77,9 +96,25 @@ try
             throw new InvalidOperationException("A refusal changed the previous output.");
     }
     Console.WriteLine("Completed case: reason-specific refusal and byte-identical prior output.");
-    Console.WriteLine("Selected: 2; completed: 2; failed: 0; skipped: 0.");
+    Console.WriteLine("Selected: 3; completed: 3; failed: 0; skipped: 0.");
 }
 finally
 {
     directory.Delete(recursive: true);
+}
+
+// Probe entity carrying the released attribute exactly as the generated
+// scaffold_defaults mapping above is asserted to emit it; Core metadata
+// reading (IPropertyMetadata.DefaultExpression) is asserted against it.
+[global::System.ComponentModel.DataAnnotations.Schema.Table("scaffold_defaults")]
+public class ScaffoldDefaultsProbe
+{
+    [global::NextORM.Core.ColumnDefaultAttribute("7")]
+    [global::System.ComponentModel.DataAnnotations.Schema.Column("with_default", Order = 0, TypeName = "INTEGER")]
+    public long? WithDefault { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("NULL")]
+    [global::System.ComponentModel.DataAnnotations.Schema.Column("explicit_null", Order = 1, TypeName = "INTEGER")]
+    public long? ExplicitNull { get; set; }
+    [global::System.ComponentModel.DataAnnotations.Schema.Column("plain", Order = 2, TypeName = "INTEGER")]
+    public long? Plain { get; set; }
 }

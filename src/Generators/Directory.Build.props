@@ -5,7 +5,7 @@
   <ItemGroup Condition="'$(MSBuildProjectName)' != 'Nextorm.Generators.LiveCatalog' and '$(MSBuildProjectName)' != 'Nextorm.Scaffold.Abstractions' and '$(MSBuildProjectName)' != 'Nextorm.Scaffolding' and '$(MSBuildProjectName)' != 'Nextorm.Generators.OData'">
     <Compile Include="$(MSBuildThisFileDirectory)RepositoryContextSource.cs" Link="RepositoryContextSource.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)RepositoryContextFiles.cs" Link="RepositoryContextFiles.cs" />
-    <PackageReference Include="Nextorm" Version="1.1.5" Condition="'$(NextOrmCoreProject)' == ''" />
+    <PackageReference Include="Nextorm" Version="1.1.6" Condition="'$(NextOrmCoreProject)' == ''" />
     <ProjectReference Include="$(NextOrmCoreProject)" Condition="'$(NextOrmCoreProject)' != ''" />
   </ItemGroup>
 </Project>

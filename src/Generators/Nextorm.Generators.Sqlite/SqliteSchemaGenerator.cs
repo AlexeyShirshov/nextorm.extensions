@@ -132,6 +132,8 @@ public static class SqliteSchemaGenerator
                     keys.Add((keyOrdinal, propertyName, source.Length));
                 if (converterType?.Invoke(name, columnName, declared) is { } converter)
                     source.Append(CultureInfo.InvariantCulture, $"    [global::NextORM.Core.ValueConverter(typeof({converter}))]\n");
+                if (column.Column4 is { } columnDefault)
+                    source.Append(CultureInfo.InvariantCulture, $"    [global::NextORM.Core.ColumnDefaultAttribute({Literal(columnDefault)})]\n");
                 source.Append(CultureInfo.InvariantCulture,
                     $"    [global::System.ComponentModel.DataAnnotations.Schema.Column({Literal(columnName)}, Order = {column.Column0}, TypeName = {Literal(declared)})]\n" +
                     $"    public {type}{suffix} {propertyName} {{ get; set; }}{initializer}\n");
