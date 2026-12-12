@@ -6,9 +6,9 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MySqlConnector" Version="2.6.2" />
-    <PackageReference Include="Nextorm.MySql" Version="1.1.5" />
-    <PackageReference Include="Nextorm.MariaDb" Version="1.1.5" />
+    <PackageReference Include="MySqlConnector" />
+    <PackageReference Include="Nextorm.MySql" />
+    <PackageReference Include="Nextorm.MariaDb" />
     <ProjectReference Include="../Nextorm.Generators.MySql/Nextorm.Generators.MySql.csproj" />
     <ProjectReference Include="../Nextorm.Generators.MariaDb/Nextorm.Generators.MariaDb.csproj" />
     <ProjectReference Include="../../RepositoryContext/Nextorm.Extensions.MySql/Nextorm.Extensions.MySql.csproj" />

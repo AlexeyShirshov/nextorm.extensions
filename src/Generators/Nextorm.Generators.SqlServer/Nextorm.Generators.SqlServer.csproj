@@ -6,9 +6,9 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.7" />
-    <PackageReference Include="Nextorm.SqlServer" Version="1.1.5" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="Nextorm.SqlServer" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <ProjectReference Include="../../RepositoryContext/Nextorm.Extensions.SqlServer/Nextorm.Extensions.SqlServer.csproj" />
     <InternalsVisibleTo Include="SqlServerSmoke" />
   </ItemGroup>

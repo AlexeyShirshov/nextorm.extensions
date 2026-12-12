@@ -7,9 +7,9 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Nextorm.Generators.LiveCatalog" />
-    <PackageReference Include="MySqlConnector" Version="2.6.2" />
-    <PackageReference Include="Nextorm.MariaDb" Version="1.1.5" />
-    <PackageReference Include="Nextorm.MySql" Version="1.1.5" />
+    <PackageReference Include="MySqlConnector" />
+    <PackageReference Include="Nextorm.MariaDb" />
+    <PackageReference Include="Nextorm.MySql" />
     <ProjectReference Include="../../RepositoryContext/Nextorm.Extensions.MySql/Nextorm.Extensions.MySql.csproj" />
   </ItemGroup>
 </Project>

@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>Nextorm.Extensions.SqlServer</PackageId>
-    <PackageVersion>1.0.2</PackageVersion>
+    <PackageVersion>1.0.3</PackageVersion>
     <IsPackable>true</IsPackable>
     <Description>Nextorm repository context for the SQL Server system catalog (sys.objects, sys.schemas, sys.columns, sys.types and sys.indexes).</Description>
     <RepositoryUrl>https://github.com/AlexeyShirshov/nextorm.extensions</RepositoryUrl>
@@ -13,7 +13,7 @@
     <PackageTags>nextorm;sqlserver;schema;catalog</PackageTags>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Nextorm.SqlServer" Version="1.1.5" />
+    <PackageReference Include="Nextorm.SqlServer" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />

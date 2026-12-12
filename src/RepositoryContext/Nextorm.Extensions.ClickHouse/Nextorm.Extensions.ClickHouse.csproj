@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>Nextorm.Extensions.ClickHouse</PackageId>
-    <PackageVersion>1.0.2</PackageVersion>
+    <PackageVersion>1.0.3</PackageVersion>
     <IsPackable>true</IsPackable>
     <Description>Nextorm repository context for the ClickHouse system catalog (system.columns and system.tables).</Description>
     <RepositoryUrl>https://github.com/AlexeyShirshov/nextorm.extensions</RepositoryUrl>
@@ -13,7 +13,7 @@
     <PackageTags>nextorm;clickhouse;schema;catalog</PackageTags>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Nextorm.ClickHouse" Version="1.1.5" />
+    <PackageReference Include="Nextorm.ClickHouse" />
   </ItemGroup>
   <ItemGroup>
     <!-- Ship the generator in this package: compile its sources into this assembly
