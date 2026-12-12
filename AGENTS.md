@@ -15,6 +15,10 @@
 - Never bump a `PackageReference` to a version that does not exist in the selected feed/cache. A milestone name is not a published package version.
 - If the required contract is absent from the published package, record that blocker precisely instead of creating the missing contract in another repository.
 
+## Containers
+
+- The container supervisor is `wslc` on the Windows host. Run container work — the `docker …` steps in `scripts/scaffold-upstream.sh` and live-database smokes — through the existing `wslc` containers (server databases for local probes are already running there); a missing local `docker`/`podman` in the WSL session is the expected state, not a blocker. Keep `wslc` credentials private. Use Podman only on explicit request.
+
 ## State verification and honesty
 
 - Before acting, check the current GitHub state of the relevant issue/PR (open/closed/merged) and the local/remote divergence. Do not continue work on a closed task.
