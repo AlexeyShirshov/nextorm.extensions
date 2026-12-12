@@ -166,6 +166,7 @@ start_redis() {
 }
 
 case "$package" in
+    Airflow.MySql|Airflow.PostgreSql|Airflow.Sqlite) upstream=apache/airflow ;;
     AnythingLLM) upstream=mintplex-labs/anything-llm ;;
     Dify) upstream=langgenius/dify ;;
     Ghost) upstream=TryGhost/Ghost ;;
@@ -219,6 +220,13 @@ resolve_release() {
             release="$(download 'https://blob.superlogical.com/api/releases/rex/stable')"
             tag="$(jq -er '.version' <<< "$release")"
             ;;
+        Airflow.MySql|Airflow.PostgreSql|Airflow.Sqlite)
+            # apache/airflow also publishes SDK and Helm chart releases; take the latest core x.y.z release.
+            releases="$(github_request "repos/$upstream/releases?per_page=100")"
+            release="$(jq -ec '[.[] | select(.draft == false and .prerelease == false and
+                (.tag_name | test("^[0-9]+[.][0-9]+[.][0-9]+$")))][0]' <<< "$releases")"
+            tag="$(jq -er '.tag_name' <<< "$release")"
+            ;;
         *)
             release="$(latest_release "$upstream")"
             tag="$(jq -er '.tag_name' <<< "$release")"
@@ -267,6 +275,49 @@ done
 rm -- "$project_dir"/*RepositoryContext.cs "$project_dir"/Models/*.g.cs
 
 case "$package" in
+    Airflow.MySql|Airflow.PostgreSql|Airflow.Sqlite)
+        case "$package" in
+            Airflow.PostgreSql)
+                start_postgres airflow
+                docker run --rm --network "container:$container" \
+                    -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
+                    -e AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg://postgres:nextorm-ci@127.0.0.1/airflow \
+                    "apache/airflow:$version" airflow db migrate
+                AIRFLOW_POSTGRES_CONNECTION="Host=127.0.0.1;Port=${address##*:};Database=airflow;Username=postgres;Password=nextorm-ci" \
+                    dotnet run --file scripts/generate-airflow-postgresql-context.cs
+                ;;
+            Airflow.MySql)
+                container="$(docker run --detach --publish 127.0.0.1::3306 \
+                    --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci \
+                    -e MYSQL_DATABASE=airflow -e MYSQL_USER=airflow \
+                    -e MYSQL_PASSWORD=nextorm-ci -e MYSQL_ROOT_PASSWORD=nextorm-ci mysql:8.4)"
+                for ((attempt=0; attempt<60; attempt++)); do
+                    if docker exec "$container" mysqladmin ping --host=127.0.0.1 --silent; then
+                        break
+                    fi
+                    sleep 1
+                done
+                docker exec "$container" mysqladmin ping --host=127.0.0.1 --silent
+                docker run --rm --network "container:$container" \
+                    -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
+                    -e AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=mysql+pymysql://airflow:nextorm-ci@127.0.0.1/airflow \
+                    "apache/airflow:$version" airflow db migrate
+                address="$(docker port "$container" 3306/tcp)"
+                AIRFLOW_MYSQL_CONNECTION="Server=127.0.0.1;Port=${address##*:};Database=airflow;User ID=airflow;Password=nextorm-ci" \
+                    dotnet run --file scripts/generate-airflow-mysql-context.cs
+                ;;
+            Airflow.Sqlite)
+                mkdir -p "$scratch/airflow-home" && chmod 777 "$scratch/airflow-home"
+                docker run --rm -v "$scratch:/scratch" \
+                    -e AIRFLOW_HOME=/scratch/airflow-home \
+                    -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
+                    -e AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////scratch/airflow-home/airflow.db \
+                    "apache/airflow:$version" airflow db migrate
+                dotnet run --file scripts/check-sqlite-schema.cs -- "$scratch/airflow-home/airflow.db"
+                dotnet run --file scripts/generate-airflow-sqlite-context.cs -- "$scratch/airflow-home/airflow.db"
+                ;;
+        esac
+        ;;
     AnythingLLM)
         download "https://codeload.github.com/$upstream/tar.gz/refs/tags/$tag" -o "$scratch/source.tar.gz"
         tar -xzf "$scratch/source.tar.gz" -C "$scratch" --strip-components=4 \
