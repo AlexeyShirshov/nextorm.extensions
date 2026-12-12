@@ -200,7 +200,7 @@ public static class MySqlSchemaGenerator
             }
 
             var suffix = column.IsNullable ? "?" : "";
-            var initializer = !column.IsNullable && type == "string" ? " = null!;" : "";
+            var initializer = !column.IsNullable && type is "string" or "byte[]" ? " = null!;" : "";
             var property = publicMapping
                 ? RepositoryContextSource.Identifier(renameProperty?.Invoke(table, column.Name) ?? column.Name, "Field", usedProperties)
                 : FormattableString.Invariant($"Column{++ordinal}");
