@@ -288,9 +288,9 @@ case "$package" in
                 ;;
             Airflow.MySql)
                 container="$(docker run --detach --publish 127.0.0.1::3306 \
-                    --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci \
                     -e MYSQL_DATABASE=airflow -e MYSQL_USER=airflow \
-                    -e MYSQL_PASSWORD=nextorm-ci -e MYSQL_ROOT_PASSWORD=nextorm-ci mysql:8.4)"
+                    -e MYSQL_PASSWORD=nextorm-ci -e MYSQL_ROOT_PASSWORD=nextorm-ci \
+                    mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci)"
                 for ((attempt=0; attempt<60; attempt++)); do
                     if docker exec "$container" mysqladmin ping --host=127.0.0.1 --silent; then
                         break
@@ -307,7 +307,8 @@ case "$package" in
                     dotnet run --file scripts/generate-airflow-mysql-context.cs
                 ;;
             Airflow.Sqlite)
-                mkdir -p "$scratch/airflow-home" && chmod 777 "$scratch/airflow-home"
+                # The container runs as the airflow user; mktemp -d leaves the mount root 0700.
+                mkdir -p "$scratch/airflow-home" && chmod 755 "$scratch" && chmod 777 "$scratch/airflow-home"
                 docker run --rm -v "$scratch:/scratch" \
                     -e AIRFLOW_HOME=/scratch/airflow-home \
                     -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
