@@ -1,6 +1,6 @@
 # Nextorm.Extensions.Airflow.PostgreSql
 
-Nextorm repository context for the Apache Airflow 3.4.0 PostgreSQL schema.
+Nextorm repository context for the Apache Airflow 3.4.1 PostgreSQL schema.
 
 ## Installation
 

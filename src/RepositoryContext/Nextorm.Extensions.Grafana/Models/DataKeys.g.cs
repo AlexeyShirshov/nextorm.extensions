@@ -22,6 +22,7 @@ public class DataKeys
     public global::System.DateTime Created { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("label", Order = 7, TypeName = "TEXT")]
     public string Label { get; set; } = null!;
 }

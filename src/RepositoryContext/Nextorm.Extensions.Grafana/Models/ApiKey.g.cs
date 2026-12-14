@@ -28,6 +28,7 @@ public class ApiKey
     public long? ServiceAccountId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("last_used_at", Order = 9, TypeName = "DATETIME")]
     public global::System.DateTime? LastUsedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_revoked", Order = 10, TypeName = "INTEGER")]
     public long? IsRevoked { get; set; }
 }

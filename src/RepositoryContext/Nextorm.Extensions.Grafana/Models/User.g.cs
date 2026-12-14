@@ -38,16 +38,20 @@ public class User
     public global::System.DateTime Created { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 14, TypeName = "DATETIME")]
     public global::System.DateTime Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("help_flags1", Order = 15, TypeName = "INTEGER")]
     public long HelpFlags1 { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("last_seen_at", Order = 16, TypeName = "DATETIME")]
     public global::System.DateTime? LastSeenAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_disabled", Order = 17, TypeName = "INTEGER")]
     public long IsDisabled { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_service_account", Order = 18, TypeName = "BOOLEAN")]
     public bool? IsServiceAccount { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uid", Order = 19, TypeName = "TEXT")]
     public string? Uid { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_provisioned", Order = 20, TypeName = "INTEGER")]
     public long IsProvisioned { get; set; }
 }

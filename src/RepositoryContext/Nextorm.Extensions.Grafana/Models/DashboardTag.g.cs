@@ -16,6 +16,7 @@ public class DashboardTag
     public string Term { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("dashboard_uid", Order = 3, TypeName = "TEXT")]
     public string? DashboardUid { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("org_id", Order = 4, TypeName = "INTEGER")]
     public long? OrgId { get; set; }
 }

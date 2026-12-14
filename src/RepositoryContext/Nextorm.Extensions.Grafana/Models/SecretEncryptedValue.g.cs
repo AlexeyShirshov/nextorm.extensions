@@ -22,6 +22,7 @@ public class SecretEncryptedValue
     public long Created { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 5, TypeName = "INTEGER")]
     public long Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("data_key_id", Order = 6, TypeName = "TEXT")]
     public string DataKeyId { get; set; } = null!;
 }

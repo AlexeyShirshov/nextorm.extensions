@@ -16,6 +16,7 @@ public class DashboardProvisioning
     public string Name { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("external_id", Order = 3, TypeName = "TEXT")]
     public string ExternalId { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 4, TypeName = "INTEGER")]
     public long Updated { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("check_sum", Order = 5, TypeName = "TEXT")]

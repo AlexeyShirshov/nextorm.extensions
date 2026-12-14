@@ -1,6 +1,6 @@
 # Nextorm.Extensions.Jellyfin
 
-Nextorm repository context for the Jellyfin 12.4.0 SQLite schema.
+Nextorm repository context for the Jellyfin 12.4 SQLite schema.
 
 ## Installation
 

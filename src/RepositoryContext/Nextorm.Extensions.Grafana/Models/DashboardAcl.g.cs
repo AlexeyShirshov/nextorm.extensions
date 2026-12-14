@@ -18,6 +18,7 @@ public class DashboardAcl
     public long? UserId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("team_id", Order = 4, TypeName = "INTEGER")]
     public long? TeamId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("4")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("permission", Order = 5, TypeName = "INTEGER")]
     public long Permission { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("role", Order = 6, TypeName = "TEXT")]

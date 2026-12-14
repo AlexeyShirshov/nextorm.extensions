@@ -18,6 +18,7 @@ public class Memory
     public long? UpdatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_at", Order = 4, TypeName = "BIGINT")]
     public long? CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'context'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("type", Order = 5, TypeName = "VARCHAR")]
     public string Type { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("path", Order = 6, TypeName = "TEXT")]

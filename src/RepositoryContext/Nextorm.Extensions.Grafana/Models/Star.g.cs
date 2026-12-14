@@ -16,6 +16,7 @@ public class Star
     public long DashboardId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("dashboard_uid", Order = 3, TypeName = "TEXT")]
     public string? DashboardUid { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("org_id", Order = 4, TypeName = "INTEGER")]
     public long? OrgId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 5, TypeName = "DATETIME")]

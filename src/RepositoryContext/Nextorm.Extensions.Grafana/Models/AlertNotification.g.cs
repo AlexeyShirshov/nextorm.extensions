@@ -22,12 +22,15 @@ public class AlertNotification
     public global::System.DateTime Created { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 6, TypeName = "DATETIME")]
     public global::System.DateTime Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_default", Order = 7, TypeName = "INTEGER")]
     public long IsDefault { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("frequency", Order = 8, TypeName = "INTEGER")]
     public long? Frequency { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("send_reminder", Order = 9, TypeName = "INTEGER")]
     public long? SendReminder { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("disable_resolve_message", Order = 10, TypeName = "INTEGER")]
     public long DisableResolveMessage { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uid", Order = 11, TypeName = "TEXT")]

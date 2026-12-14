@@ -1,6 +1,6 @@
 # Nextorm.Extensions.Airflow.MySql
 
-Nextorm repository context for the Apache Airflow 3.4.0 MySQL schema.
+Nextorm repository context for the Apache Airflow 3.4.1 MySQL schema.
 
 ## Installation
 

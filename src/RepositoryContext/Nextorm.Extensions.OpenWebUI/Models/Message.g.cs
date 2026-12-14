@@ -28,6 +28,7 @@ public class Message
     public string? ParentId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("reply_to_id", Order = 9, TypeName = "TEXT")]
     public string? ReplyToId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_pinned", Order = 10, TypeName = "BOOLEAN")]
     public bool IsPinned { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("pinned_at", Order = 11, TypeName = "BIGINT")]

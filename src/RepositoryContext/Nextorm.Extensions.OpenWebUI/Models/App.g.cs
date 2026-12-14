@@ -16,6 +16,7 @@ public class App
     public string Name { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 3, TypeName = "TEXT")]
     public string? UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_active", Order = 4, TypeName = "BOOLEAN")]
     public bool IsActive { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("data", Order = 5, TypeName = "JSON")]

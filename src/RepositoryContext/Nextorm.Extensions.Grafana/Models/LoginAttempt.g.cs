@@ -14,6 +14,7 @@ public class LoginAttempt
     public string Username { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("ip_address", Order = 2, TypeName = "TEXT")]
     public string IpAddress { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created", Order = 3, TypeName = "INTEGER")]
     public long Created { get; set; }
 }

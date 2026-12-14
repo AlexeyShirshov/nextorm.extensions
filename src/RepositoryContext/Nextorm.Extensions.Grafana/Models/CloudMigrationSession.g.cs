@@ -26,6 +26,7 @@ public class CloudMigrationSession
     public global::System.DateTime Created { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 8, TypeName = "DATETIME")]
     public global::System.DateTime Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("org_id", Order = 9, TypeName = "INTEGER")]
     public long OrgId { get; set; }
 }

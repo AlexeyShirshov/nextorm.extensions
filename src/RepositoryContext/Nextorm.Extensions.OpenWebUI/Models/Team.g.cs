@@ -20,6 +20,7 @@ public class Team
     public string? Identifier { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("description", Order = 5, TypeName = "TEXT")]
     public string? Description { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_private", Order = 6, TypeName = "BOOLEAN")]
     public bool IsPrivate { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("permissions", Order = 7, TypeName = "JSON")]

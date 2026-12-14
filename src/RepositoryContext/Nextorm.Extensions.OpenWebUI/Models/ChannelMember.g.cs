@@ -18,10 +18,13 @@ public class ChannelMember
     public long? CreatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 4, TypeName = "TEXT")]
     public string? Status { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_active", Order = 5, TypeName = "BOOLEAN")]
     public bool IsActive { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_channel_muted", Order = 6, TypeName = "BOOLEAN")]
     public bool IsChannelMuted { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_channel_pinned", Order = 7, TypeName = "BOOLEAN")]
     public bool IsChannelPinned { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("data", Order = 8, TypeName = "JSON")]

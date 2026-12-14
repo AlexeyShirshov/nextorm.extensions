@@ -29,6 +29,7 @@ public class Folder
     public long UpdatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("data", Order = 9, TypeName = "JSON")]
     public string? Data { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'0'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("task_counter", Order = 10, TypeName = "BIGINT")]
     public long TaskCounter { get; set; }
 }

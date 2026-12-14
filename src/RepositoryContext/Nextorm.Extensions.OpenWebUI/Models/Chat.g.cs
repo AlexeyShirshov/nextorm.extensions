@@ -26,6 +26,7 @@ public class Chat
     public string? Chat2 { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("pinned", Order = 8, TypeName = "BOOLEAN")]
     public bool? Pinned { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'{}'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("meta", Order = 9, TypeName = "JSON")]
     public string Meta { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("folder_id", Order = 10, TypeName = "TEXT")]

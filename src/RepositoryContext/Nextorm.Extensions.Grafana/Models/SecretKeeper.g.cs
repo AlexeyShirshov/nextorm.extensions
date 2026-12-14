@@ -32,6 +32,7 @@ public class SecretKeeper
     public string Type { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("payload", Order = 11, TypeName = "TEXT")]
     public string? Payload { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("active", Order = 12, TypeName = "INTEGER")]
     public long Active { get; set; }
 }

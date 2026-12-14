@@ -28,6 +28,7 @@ public class Role
     public string? DisplayName { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("group_name", Order = 9, TypeName = "TEXT")]
     public string? GroupName { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("hidden", Order = 10, TypeName = "INTEGER")]
     public long Hidden { get; set; }
 }

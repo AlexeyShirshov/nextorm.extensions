@@ -50,10 +50,13 @@ public class SecretSecureValue
     public string? OwnerReferenceName { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lease_token", Order = 20, TypeName = "TEXT")]
     public string? LeaseToken { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lease_created", Order = 21, TypeName = "INTEGER")]
     public long LeaseCreated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("gc_attempts", Order = 22, TypeName = "INTEGER")]
     public long GcAttempts { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("lease_duration", Order = 23, TypeName = "INTEGER")]
     public long LeaseDuration { get; set; }
 }

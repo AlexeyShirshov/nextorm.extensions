@@ -14,6 +14,7 @@ public class TeamMember
     public string TeamId { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 2, TypeName = "TEXT")]
     public string UserId { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'member'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("role", Order = 3, TypeName = "TEXT")]
     public string Role { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("status", Order = 4, TypeName = "TEXT")]

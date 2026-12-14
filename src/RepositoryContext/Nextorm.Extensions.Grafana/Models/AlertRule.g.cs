@@ -20,20 +20,26 @@ public class AlertRule
     public string Data { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 5, TypeName = "DATETIME")]
     public global::System.DateTime Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("60")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("interval_seconds", Order = 6, TypeName = "INTEGER")]
     public long IntervalSeconds { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("version", Order = 7, TypeName = "INTEGER")]
     public long Version { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uid", Order = 8, TypeName = "TEXT")]
     public string Uid { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("namespace_uid", Order = 9, TypeName = "TEXT")]
     public string NamespaceUid { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("rule_group", Order = 10, TypeName = "TEXT")]
     public string RuleGroup { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'NoData'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("no_data_state", Order = 11, TypeName = "TEXT")]
     public string NoDataState { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'Alerting'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("exec_err_state", Order = 12, TypeName = "TEXT")]
     public string ExecErrState { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("for", Order = 13, TypeName = "INTEGER")]
     public long For { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("annotations", Order = 14, TypeName = "TEXT")]
@@ -44,8 +50,10 @@ public class AlertRule
     public string? DashboardUid { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("panel_id", Order = 17, TypeName = "INTEGER")]
     public long? PanelId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("rule_group_idx", Order = 18, TypeName = "INTEGER")]
     public long RuleGroupIdx { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_paused", Order = 19, TypeName = "INTEGER")]
     public long IsPaused { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("k8s_status", Order = 20, TypeName = "TEXT")]
@@ -58,8 +66,10 @@ public class AlertRule
     public string? Metadata { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_by", Order = 24, TypeName = "TEXT")]
     public string? UpdatedBy { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("guid", Order = 25, TypeName = "TEXT")]
     public string Guid { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("keep_firing_for", Order = 26, TypeName = "INTEGER")]
     public long KeepFiringFor { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("missing_series_evals_to_resolve", Order = 27, TypeName = "INTEGER")]

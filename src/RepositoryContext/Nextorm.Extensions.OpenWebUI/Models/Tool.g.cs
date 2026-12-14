@@ -28,6 +28,7 @@ public class Tool
     public long? CreatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("version_id", Order = 9, TypeName = "TEXT")]
     public string? VersionId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_active", Order = 10, TypeName = "BOOLEAN")]
     public bool IsActive { get; set; }
 }

@@ -22,6 +22,7 @@ public class Prompt
     public string? Data { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("meta", Order = 6, TypeName = "JSON")]
     public string? Meta { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'1'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_active", Order = 7, TypeName = "BOOLEAN")]
     public bool IsActive { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("version_id", Order = 8, TypeName = "TEXT")]

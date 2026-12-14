@@ -12,6 +12,7 @@ public class AlertRuleVersion
     public long Id { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("rule_org_id", Order = 1, TypeName = "INTEGER")]
     public long RuleOrgId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("rule_uid", Order = 2, TypeName = "TEXT")]
     public string RuleUid { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("rule_namespace_uid", Order = 3, TypeName = "TEXT")]
@@ -34,18 +35,23 @@ public class AlertRuleVersion
     public string Data { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("interval_seconds", Order = 12, TypeName = "INTEGER")]
     public long IntervalSeconds { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'NoData'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("no_data_state", Order = 13, TypeName = "TEXT")]
     public string NoDataState { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'Alerting'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("exec_err_state", Order = 14, TypeName = "TEXT")]
     public string ExecErrState { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("for", Order = 15, TypeName = "INTEGER")]
     public long For { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("annotations", Order = 16, TypeName = "TEXT")]
     public string? Annotations { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("labels", Order = 17, TypeName = "TEXT")]
     public string? Labels { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("rule_group_idx", Order = 18, TypeName = "INTEGER")]
     public long RuleGroupIdx { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_paused", Order = 19, TypeName = "INTEGER")]
     public long IsPaused { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("message", Order = 20, TypeName = "TEXT")]
@@ -58,8 +64,10 @@ public class AlertRuleVersion
     public string? Metadata { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_by", Order = 24, TypeName = "TEXT")]
     public string? CreatedBy { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("rule_guid", Order = 25, TypeName = "TEXT")]
     public string RuleGuid { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("keep_firing_for", Order = 26, TypeName = "INTEGER")]
     public long KeepFiringFor { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("missing_series_evals_to_resolve", Order = 27, TypeName = "INTEGER")]

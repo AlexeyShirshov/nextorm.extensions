@@ -14,8 +14,10 @@ public class ConfigOld
     public string Data { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("version", Order = 2, TypeName = "INTEGER")]
     public long Version { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_at", Order = 3, TypeName = "DATETIME")]
     public global::System.DateTime CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("CURRENT_TIMESTAMP")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_at", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime? UpdatedAt { get; set; }
 }

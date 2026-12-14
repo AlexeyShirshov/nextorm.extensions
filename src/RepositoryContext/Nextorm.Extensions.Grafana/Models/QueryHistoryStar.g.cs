@@ -14,6 +14,7 @@ public class QueryHistoryStar
     public string QueryUid { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("user_id", Order = 2, TypeName = "INTEGER")]
     public long UserId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("org_id", Order = 3, TypeName = "INTEGER")]
     public long OrgId { get; set; }
 }

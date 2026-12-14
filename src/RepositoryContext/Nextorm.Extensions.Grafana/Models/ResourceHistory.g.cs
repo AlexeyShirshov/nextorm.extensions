@@ -28,10 +28,13 @@ public class ResourceHistory
     public string? LabelSet { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("previous_resource_version", Order = 9, TypeName = "INTEGER")]
     public long? PreviousResourceVersion { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("folder", Order = 10, TypeName = "TEXT")]
     public string Folder { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("generation", Order = 11, TypeName = "INTEGER")]
     public long Generation { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("key_path", Order = 12, TypeName = "TEXT")]
     public string KeyPath { get; set; } = null!;
 }

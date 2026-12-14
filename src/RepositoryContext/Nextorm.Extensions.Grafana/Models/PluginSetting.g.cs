@@ -10,6 +10,7 @@ public class PluginSetting
     [global::System.ComponentModel.DataAnnotations.Key]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("id", Order = 0, TypeName = "INTEGER")]
     public long Id { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("org_id", Order = 1, TypeName = "INTEGER")]
     public long OrgId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("plugin_id", Order = 2, TypeName = "TEXT")]

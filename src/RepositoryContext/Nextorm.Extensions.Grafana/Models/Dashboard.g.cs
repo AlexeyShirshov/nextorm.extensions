@@ -32,14 +32,18 @@ public class Dashboard
     public long? GnetId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("plugin_id", Order = 11, TypeName = "TEXT")]
     public string? PluginId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("folder_id", Order = 12, TypeName = "INTEGER")]
     public long FolderId { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_folder", Order = 13, TypeName = "INTEGER")]
     public long IsFolder { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("has_acl", Order = 14, TypeName = "INTEGER")]
     public long HasAcl { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uid", Order = 15, TypeName = "TEXT")]
     public string? Uid { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_public", Order = 16, TypeName = "INTEGER")]
     public long IsPublic { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("deleted", Order = 17, TypeName = "DATETIME")]

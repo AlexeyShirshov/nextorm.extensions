@@ -1,6 +1,6 @@
 # Nextorm.Extensions.Airflow.Sqlite
 
-Nextorm repository context for the Apache Airflow 3.4.0 SQLite schema.
+Nextorm repository context for the Apache Airflow 3.4.1 SQLite schema.
 
 ## Installation
 

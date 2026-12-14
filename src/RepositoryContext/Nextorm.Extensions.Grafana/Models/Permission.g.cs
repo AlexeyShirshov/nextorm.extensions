@@ -20,10 +20,13 @@ public class Permission
     public global::System.DateTime Created { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 5, TypeName = "DATETIME")]
     public global::System.DateTime Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("kind", Order = 6, TypeName = "TEXT")]
     public string Kind { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("attribute", Order = 7, TypeName = "TEXT")]
     public string Attribute { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("identifier", Order = 8, TypeName = "TEXT")]
     public string Identifier { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("datasource_type", Order = 9, TypeName = "TEXT")]

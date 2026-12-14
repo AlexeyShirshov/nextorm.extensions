@@ -24,6 +24,7 @@ public class Model
     public long? UpdatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_at", Order = 7, TypeName = "BIGINT")]
     public long? CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("1")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_active", Order = 8, TypeName = "BOOLEAN")]
     public bool IsActive { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("version_id", Order = 9, TypeName = "TEXT")]

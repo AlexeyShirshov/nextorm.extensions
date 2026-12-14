@@ -18,6 +18,7 @@ public class NgalertConfiguration
     public long CreatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_at", Order = 4, TypeName = "INTEGER")]
     public long UpdatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("send_alerts_to", Order = 5, TypeName = "INTEGER")]
     public long SendAlertsTo { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("external_alertmanager_uid", Order = 6, TypeName = "TEXT")]

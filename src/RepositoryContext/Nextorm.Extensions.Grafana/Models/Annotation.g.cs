@@ -38,18 +38,23 @@ public class Annotation
     public string Data { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("epoch", Order = 14, TypeName = "INTEGER")]
     public long Epoch { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("region_id", Order = 15, TypeName = "INTEGER")]
     public long? RegionId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("tags", Order = 16, TypeName = "TEXT")]
     public string? Tags { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created", Order = 17, TypeName = "INTEGER")]
     public long? Created { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 18, TypeName = "INTEGER")]
     public long? Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("epoch_end", Order = 19, TypeName = "INTEGER")]
     public long EpochEnd { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("dashboard_uid", Order = 20, TypeName = "TEXT")]
     public string? DashboardUid { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("alert_uid", Order = 21, TypeName = "TEXT")]
     public string AlertUid { get; set; } = null!;
 }

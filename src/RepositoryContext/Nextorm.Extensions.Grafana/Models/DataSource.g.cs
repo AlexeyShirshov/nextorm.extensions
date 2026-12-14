@@ -42,14 +42,17 @@ public class DataSource
     public global::System.DateTime Created { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 16, TypeName = "DATETIME")]
     public global::System.DateTime Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("with_credentials", Order = 17, TypeName = "INTEGER")]
     public long WithCredentials { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("secure_json_data", Order = 18, TypeName = "TEXT")]
     public string? SecureJsonData { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("read_only", Order = 19, TypeName = "INTEGER")]
     public long? ReadOnly { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uid", Order = 20, TypeName = "TEXT")]
     public string Uid { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_prunable", Order = 21, TypeName = "INTEGER")]
     public long? IsPrunable { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("api_version", Order = 22, TypeName = "TEXT")]

@@ -18,6 +18,7 @@ public class SsoSetting
     public global::System.DateTime Created { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime Updated { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_deleted", Order = 5, TypeName = "INTEGER")]
     public long IsDeleted { get; set; }
 }

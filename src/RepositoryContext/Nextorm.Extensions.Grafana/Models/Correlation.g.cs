@@ -11,6 +11,7 @@ public class Correlation
     [global::System.ComponentModel.DataAnnotations.Schema.Column("uid", Order = 0, TypeName = "TEXT")]
     public string Uid { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Key]
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("org_id", Order = 1, TypeName = "INTEGER")]
     public long OrgId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Key]
@@ -24,8 +25,10 @@ public class Correlation
     public string Description { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("config", Order = 6, TypeName = "TEXT")]
     public string? Config { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("provisioned", Order = 7, TypeName = "INTEGER")]
     public long Provisioned { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'query'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("type", Order = 8, TypeName = "TEXT")]
     public string Type { get; set; } = null!;
 }

@@ -26,6 +26,7 @@ public class Blocks
     public byte[]? Options { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("options_cipher", Order = 8, TypeName = "TEXT")]
     public string? OptionsCipher { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("state_gen", Order = 9, TypeName = "INTEGER")]
     public long StateGen { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("state_written_at", Order = 10, TypeName = "TEXT")]

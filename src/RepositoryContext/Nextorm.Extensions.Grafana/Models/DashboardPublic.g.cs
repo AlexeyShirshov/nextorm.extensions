@@ -28,12 +28,16 @@ public class DashboardPublic
     public global::System.DateTime CreatedAt { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated_at", Order = 9, TypeName = "DATETIME")]
     public global::System.DateTime? UpdatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("is_enabled", Order = 10, TypeName = "INTEGER")]
     public long IsEnabled { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("annotations_enabled", Order = 11, TypeName = "INTEGER")]
     public long AnnotationsEnabled { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("time_selection_enabled", Order = 12, TypeName = "INTEGER")]
     public long TimeSelectionEnabled { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("'public'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("share", Order = 13, TypeName = "TEXT")]
     public string Share { get; set; } = null!;
 }

@@ -10,18 +10,22 @@ public class AlertConfigurationHistory
     [global::System.ComponentModel.DataAnnotations.Key]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("id", Order = 0, TypeName = "INTEGER")]
     public long Id { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("org_id", Order = 1, TypeName = "INTEGER")]
     public long OrgId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("alertmanager_configuration", Order = 2, TypeName = "TEXT")]
     public string AlertmanagerConfiguration { get; set; } = null!;
+    [global::NextORM.Core.ColumnDefaultAttribute("'not-yet-calculated'")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("configuration_hash", Order = 3, TypeName = "TEXT")]
     public string ConfigurationHash { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("configuration_version", Order = 4, TypeName = "TEXT")]
     public string ConfigurationVersion { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created_at", Order = 5, TypeName = "INTEGER")]
     public long CreatedAt { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("default", Order = 6, TypeName = "INTEGER")]
     public long Default { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("last_applied", Order = 7, TypeName = "INTEGER")]
     public long LastApplied { get; set; }
 }

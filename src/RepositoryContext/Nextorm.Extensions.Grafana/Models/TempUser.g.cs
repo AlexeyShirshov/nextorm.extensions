@@ -32,8 +32,10 @@ public class TempUser
     public global::System.DateTime? EmailSentOn { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("remote_addr", Order = 11, TypeName = "TEXT")]
     public string? RemoteAddr { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created", Order = 12, TypeName = "INTEGER")]
     public long Created { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("updated", Order = 13, TypeName = "INTEGER")]
     public long Updated { get; set; }
 }

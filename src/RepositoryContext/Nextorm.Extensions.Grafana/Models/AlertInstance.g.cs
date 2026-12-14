@@ -11,6 +11,7 @@ public class AlertInstance
     [global::System.ComponentModel.DataAnnotations.Schema.Column("rule_org_id", Order = 0, TypeName = "INTEGER")]
     public long RuleOrgId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Key]
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("rule_uid", Order = 1, TypeName = "TEXT")]
     public string RuleUid { get; set; } = null!;
     [global::System.ComponentModel.DataAnnotations.Schema.Column("labels", Order = 2, TypeName = "TEXT")]
@@ -24,6 +25,7 @@ public class AlertInstance
     public long CurrentStateSince { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("last_eval_time", Order = 6, TypeName = "INTEGER")]
     public long LastEvalTime { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("0")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("current_state_end", Order = 7, TypeName = "INTEGER")]
     public long CurrentStateEnd { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("current_reason", Order = 8, TypeName = "TEXT")]

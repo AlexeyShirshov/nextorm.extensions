@@ -18,6 +18,7 @@ public class UserRole
     public long RoleId { get; set; }
     [global::System.ComponentModel.DataAnnotations.Schema.Column("created", Order = 4, TypeName = "DATETIME")]
     public global::System.DateTime Created { get; set; }
+    [global::NextORM.Core.ColumnDefaultAttribute("''")]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("group_mapping_uid", Order = 5, TypeName = "TEXT")]
     public string? GroupMappingUid { get; set; }
 }
