@@ -1,6 +1,6 @@
 using System.Text;
 using System.Xml;
-using Nextorm.Generators.OData;
+using Nextorm.Generators.Edm;
 
 var metadata = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Metadata.xml"));
 var expected = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Models.g.cs"));
@@ -228,7 +228,7 @@ static int Count(string source, string needle)
 static string Generate(string metadata)
 {
     using var stream = new MemoryStream(Encoding.UTF8.GetBytes(metadata));
-    var source = ODataModelGenerator.Generate(stream, "Fixtures.Models");
+    var source = EdmModelGenerator.Generate(stream, "Fixtures.Models");
     if (!stream.CanRead)
     {
         throw new InvalidOperationException("The model generator closed the caller's stream.");
