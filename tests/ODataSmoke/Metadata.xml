@@ -30,8 +30,22 @@
         <NavigationProperty Name="Categories" Type="Collection(record.Category)" />
         <NavigationProperty Name="PrimaryCategory" Type="record.Category" />
       </EntityType>
+      <EntityType Name="Line">
+        <Key>
+          <PropertyRef Name="OrderId" />
+          <PropertyRef Name="LineNumber" />
+        </Key>
+        <Property Name="OrderId" Type="Edm.Int64" Nullable="false" />
+        <Property Name="LineNumber" Type="Edm.Int32" Nullable="false" />
+        <Property Name="Fee" Type="Edm.Decimal" Nullable="false" />
+      </EntityType>
+      <EntityType Name="Tag">
+        <Property Name="Label" Type="Edm.String" Nullable="false" />
+      </EntityType>
       <EntityContainer Name="CatalogService">
         <EntitySet Name="Products" EntityType="Catalog.Product" />
+        <EntitySet Name="OrderLines" EntityType="Catalog.Line" />
+        <EntitySet Name="LegacyOrderLines" EntityType="Catalog.Line" />
       </EntityContainer>
     </Schema>
     <Schema Namespace="Sample.class" Alias="record" xmlns="http://docs.oasis-open.org/odata/ns/edm">
