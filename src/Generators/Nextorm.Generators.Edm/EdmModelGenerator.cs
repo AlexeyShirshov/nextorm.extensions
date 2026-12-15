@@ -4,12 +4,12 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace Nextorm.Generators.OData;
+namespace Nextorm.Generators.Edm;
 
 /// <summary>
-/// Generates C# model declarations from OData XML metadata.
+/// Generates C# model declarations from OData EDMX (CSDL) XML metadata.
 /// </summary>
-public static class ODataModelGenerator
+public static class EdmModelGenerator
 {
     private static readonly XNamespace Edm = "http://docs.oasis-open.org/odata/ns/edm";
     private static readonly XNamespace Edmx = "http://docs.oasis-open.org/odata/ns/edmx";

@@ -11,7 +11,7 @@ using Nextorm.Scaffolding;
 var root = new RootCommand("Nextorm schema tools");
 var scaffold = new Command("scaffold", "Generate C# repository contexts from an existing database.");
 root.Subcommands.Add(scaffold);
-root.Subcommands.Add(ODataModelsCommand.Create());
+root.Subcommands.Add(EdmModelsCommand.Create());
 var scalarOptions = new[] { "--provider", "--database", "--connection-env", "--namespace", "--context",
     "--output-dir", "--models-dir", "--customize", "--import" }.Select(name => new Option<string>(name)).ToArray();
 var listOptions = new[] { "--table", "--exclude-table", "--schema", "--exclude-schema" }

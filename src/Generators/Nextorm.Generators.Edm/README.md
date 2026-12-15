@@ -1,14 +1,14 @@
-# Nextorm.Generators.OData
+# Nextorm.Generators.Edm
 
-Generates C# models from OData XML metadata.
+Generates C# models from OData EDMX (CSDL) XML metadata.
 
 ## Usage
 
 ```csharp
-using Nextorm.Generators.OData;
+using Nextorm.Generators.Edm;
 
 using var metadata = File.OpenRead("$metadata.xml");
-var source = ODataModelGenerator.Generate(metadata, "MyApp.Models");
+var source = EdmModelGenerator.Generate(metadata, "MyApp.Models");
 File.WriteAllText("Generated/Models.cs", source);
 ```
 

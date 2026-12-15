@@ -79,4 +79,5 @@ Generated models preserve the CSDL `<Key>`, `EntitySet`, and decimal
 `[NextORM.Core.DecimalPrecisionAttribute(...)]` attributes: `[Table]` is
 emitted only when exactly one entity set references the type, and a valid
 document with no model types produces a header-only file. See the
-`Nextorm.Generators.OData` README for the full attribute mapping.
+`Nextorm.Generators.Edm` README for the full attribute mapping. The same
+command is also available under the alias `edm-models`.
