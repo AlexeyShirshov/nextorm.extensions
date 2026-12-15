@@ -73,3 +73,10 @@ It doesn't fetch external schema references. If a property or base class
 uses an unsupported type, such as a spatial type or a type defined only in
 an external document, the command reports an error without changing the
 output file.
+
+Generated models preserve the CSDL `<Key>`, `EntitySet`, and decimal
+`Precision`/`Scale` facets as `[Key]`, `[Table(...)]`, and
+`[NextORM.Core.DecimalPrecisionAttribute(...)]` attributes: `[Table]` is
+emitted only when exactly one entity set references the type, and a valid
+document with no model types produces a header-only file. See the
+`Nextorm.Generators.OData` README for the full attribute mapping.

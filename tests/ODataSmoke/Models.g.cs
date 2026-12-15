@@ -18,10 +18,12 @@ namespace Fixtures.Models.Sample.Catalog
 
     public abstract partial class Item
     {
+        [global::System.ComponentModel.DataAnnotations.Key]
         public long Id { get; set; }
         public required string Name { get; set; }
     }
 
+    [global::System.ComponentModel.DataAnnotations.Schema.Table("Products")]
     public partial class Product : global::Fixtures.Models.Sample.Catalog.Item
     {
         public decimal? Price { get; set; }
@@ -35,6 +37,20 @@ namespace Fixtures.Models.Sample.Catalog
         public global::Fixtures.Models.Sample.@class.Category? PrimaryCategory { get; set; }
     }
 
+    public partial class Line
+    {
+        [global::System.ComponentModel.DataAnnotations.Key]
+        public long OrderId { get; set; }
+        [global::System.ComponentModel.DataAnnotations.Key]
+        public int LineNumber { get; set; }
+        public decimal Fee { get; set; }
+    }
+
+    public partial class Tag
+    {
+        public required string Label { get; set; }
+    }
+
 }
 
 namespace Fixtures.Models.Sample.@class
@@ -46,6 +62,7 @@ namespace Fixtures.Models.Sample.@class
 
     public partial class Category
     {
+        [global::System.ComponentModel.DataAnnotations.Key]
         public global::System.Guid Id { get; set; }
     }
 
