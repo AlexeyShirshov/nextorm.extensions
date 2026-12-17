@@ -1,6 +1,6 @@
 # Nextorm.Extensions.LiteLLM
 
-Nextorm repository context for the LiteLLM Proxy 1.113.0 PostgreSQL schema.
+Nextorm repository context for the LiteLLM Proxy 1.114.0 PostgreSQL schema.
 
 ## Installation
 
