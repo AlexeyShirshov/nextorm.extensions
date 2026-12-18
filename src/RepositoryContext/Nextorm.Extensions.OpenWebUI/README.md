@@ -1,6 +1,6 @@
 # Nextorm.Extensions.OpenWebUI
 
-Nextorm repository context for the Open WebUI 0.14.1 SQLite schema.
+Nextorm repository context for the Open WebUI 0.14.2 SQLite schema.
 
 ## Installation
 
