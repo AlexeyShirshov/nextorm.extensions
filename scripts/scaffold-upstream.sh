@@ -406,8 +406,12 @@ PY
         ;;
     Immich)
         compose="$(download "https://github.com/$upstream/releases/download/$tag/docker-compose.yml")"
-        database_image="$(sed -nE 's#^[[:space:]]*image: (ghcr\.io/immich-app/postgres:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64})$#\1#p' <<< "$compose")"
-        test -n "$database_image"
+        # Upstream v4.0.0 dropped the @sha256 digest from the postgres image pin.
+        database_image="$(sed -nE 's#^[[:space:]]*image: (ghcr\.io/immich-app/postgres:[A-Za-z0-9._-]+(@sha256:[0-9a-f]{64})?)$#\1#p' <<< "$compose")"
+        if [[ -z "$database_image" ]]; then
+            echo "No Immich postgres image found in the $tag docker-compose.yml." >&2
+            exit 1
+        fi
         server_image="ghcr.io/immich-app/immich-server:$tag"
         # Retry registry transfers before starting any containers.
         if ! docker image inspect "$server_image" >/dev/null 2>&1; then

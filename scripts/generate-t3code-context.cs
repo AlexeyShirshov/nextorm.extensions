@@ -17,9 +17,12 @@ SqliteSchemaGenerator.Scaffold(
     "Nextorm.Extensions.T3Code",
     "T3CodeSqliteRepositoryContext",
     "0.1.11",
-    // The FTS index and its shadow tables are derived from the message tables.
+    // The FTS indexes (including the CJK one added in 0.1.17) and their shadow
+    // tables are derived from the message tables.
     include: name => name != "orchestration_v2_message_search" &&
-        !name.StartsWith("orchestration_v2_message_search_", StringComparison.Ordinal),
+        name != "orchestration_v2_message_cjk_search" &&
+        !name.StartsWith("orchestration_v2_message_search_", StringComparison.Ordinal) &&
+        !name.StartsWith("orchestration_v2_message_cjk_search_", StringComparison.Ordinal),
     entityName: null,
     propertyName: null,
     clrType: (_, declared) => declared.Equals("VARCHAR(255)", StringComparison.OrdinalIgnoreCase)
