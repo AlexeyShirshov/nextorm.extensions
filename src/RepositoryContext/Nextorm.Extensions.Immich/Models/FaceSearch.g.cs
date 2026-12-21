@@ -10,6 +10,6 @@ public class FaceSearch
     [global::System.ComponentModel.DataAnnotations.Key]
     [global::System.ComponentModel.DataAnnotations.Schema.Column("faceId", TypeName = "uuid")]
     public global::System.Guid FaceId { get; set; }
-    [global::System.ComponentModel.DataAnnotations.Schema.Column("embedding", TypeName = "vector")]
-    public global::NextORM.Postgres.PgVector Embedding { get; set; }
+    [global::System.ComponentModel.DataAnnotations.Schema.Column("embedding", TypeName = "halfvec")]
+    public global::NextORM.Postgres.PgHalfVector Embedding { get; set; }
 }

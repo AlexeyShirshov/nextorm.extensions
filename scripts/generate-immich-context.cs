@@ -23,13 +23,16 @@ PostgreSqlSchemaGenerator.Scaffold(
     "Nextorm.Extensions.Immich",
     "ImmichPostgreSqlRepositoryContext",
     // Immich excludes the backup orchestrator's tables from its own schema migrations.
-    include: static name => !name.StartsWith("futo_backups_", StringComparison.Ordinal),
+    // VectorChord 1.5 (Immich v4) installs its vchordrq_sampled_queries debug view in public.
+    include: static name => !name.StartsWith("futo_backups_", StringComparison.Ordinal)
+        && !name.StartsWith("vchordrq_", StringComparison.Ordinal),
     clrType: (_, declared) => declared switch
     {
         "date" => "global::System.DateOnly",
         "timestamptz" => "global::System.DateTime",
         "polygon" => "global::NpgsqlTypes.NpgsqlPolygon",
         "vector" => "global::NextORM.Postgres.PgVector",
+        "halfvec" => "global::NextORM.Postgres.PgHalfVector",
         _ when enumTypes.Contains(declared) => "string",
         _ => null
     },

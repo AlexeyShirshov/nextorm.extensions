@@ -50,7 +50,7 @@ context.CreateInsertBuilder<AssetFace>()
     .Insert();
 context.CreateInsertBuilder<FaceSearch>()
     .Value(row => row.FaceId, id)
-    .Value(row => row.Embedding, PgVector.Parse(embedding))
+    .Value(row => row.Embedding, PgHalfVector.Parse(embedding))
     .Insert();
 context.CreateInsertBuilder<Person>()
     .Value(row => row.OwnerId, id)
@@ -61,7 +61,7 @@ context.CreateInsertBuilder<Person>()
     .Insert();
 
 var row = repository.FaceSearch.ToList().Single(face => face.FaceId == id);
-PgVector actual = row.Embedding;
+PgHalfVector actual = row.Embedding;
 if (actual.ToString() != embedding)
     throw new InvalidOperationException("The 512 embedding values did not match the fixture.");
 if (repository.Person.ToList().Single(person => person.OwnerId == id && person.PersonGroupId == personGroupId)
