@@ -97,6 +97,7 @@ start_local_server() {
         fi
         sleep 1
     done
+    tail -n 80 "$scratch/server.log" >&2
     echo "$package did not finish starting in its isolated home directory." >&2
     return 1
 }
@@ -530,8 +531,15 @@ PY
     T3Code)
         download_asset "t3-$version-linux-x64.tar.gz" "$scratch/source.tar.gz"
         tar -xzf "$scratch/source.tar.gz" -C "$scratch"
+        # The tarball directory was named t3-$version-linux-x64 up to 0.1.17 and
+        # t3-linux-x64 from 0.1.18; locate the executable instead of assuming.
+        t3_binary="$(find "$scratch" -maxdepth 2 -name t3 -type f -executable -print -quit)"
+        if [[ -z "$t3_binary" ]]; then
+            echo "No t3 executable found in the $tag tarball." >&2
+            exit 1
+        fi
         mkdir "$scratch/project"
-        SHELL=/bin/sh start_local_server "$scratch/t3-$version-linux-x64/t3" serve \
+        SHELL=/bin/sh start_local_server "$t3_binary" serve \
             --mode desktop --host 127.0.0.1 --port "$((49152 + RANDOM % 16384))" \
             --no-browser --base-dir "$scratch/data" "$scratch/project"
         stop_local_server
