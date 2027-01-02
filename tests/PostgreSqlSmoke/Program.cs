@@ -16,7 +16,8 @@ command.CommandText = """
     CREATE TABLE mappings_fixture.keyed (first integer, second integer, PRIMARY KEY (second, first));
     CREATE TABLE mappings_fixture.keyless (
         "odd""column" text NOT NULL, qty bigint, points integer[] NOT NULL, durations integer[],
-        amount numeric(12,2) NOT NULL, balance numeric
+        amount numeric(12,2) NOT NULL, balance numeric,
+        vectors double precision[] NOT NULL, readings double precision[]
     );
     CREATE VIEW mappings_fixture.readable AS SELECT "odd""column", qty FROM mappings_fixture.keyless;
     """;
@@ -41,6 +42,10 @@ Require(keyless.Contains("Column(\"amount\", TypeName = \"numeric(12,2)\")]\n   
     "Non-null PostgreSQL numeric mapping with precision and scale");
 Require(keyless.Contains("Column(\"balance\", TypeName = \"numeric\")]\n    public decimal? Column6 { get; set; }", StringComparison.Ordinal),
     "Nullable unconstrained PostgreSQL numeric mapping");
+Require(keyless.Contains("Column(\"vectors\", TypeName = \"double precision[]\")]\n    public double[] Column7 { get; set; } = null!;", StringComparison.Ordinal),
+    "Non-null PostgreSQL double precision array mapping");
+Require(keyless.Contains("Column(\"readings\", TypeName = \"double precision[]\")]\n    public double[]? Column8 { get; set; }", StringComparison.Ordinal),
+    "Nullable PostgreSQL double precision array mapping");
 Console.WriteLine("Case 1: table, view, both column mappings, and key assertions completed.");
 
 command.CommandText = "CREATE TABLE mappings_fixture.z_unknown (duration interval);";
